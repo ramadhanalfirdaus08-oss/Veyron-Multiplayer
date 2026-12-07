@@ -1,10 +1,7 @@
 package ro.alynsampmobile.launcher;
 
-import android.content.SharedPreferences;
-import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.os.StrictMode;
-import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.View;
 import android.view.animation.Animation;
@@ -22,9 +19,6 @@ import androidx.core.content.ContextCompat;
 import com.google.android.material.textview.MaterialTextView;
 import com.joom.paranoid.Obfuscate;
 
-import java.util.Objects;
-
-import ro.alynsampmobile.launcher.ui.dialog.RateUsDialog;
 import ro.alynsampmobile.launcher.ui.fragment.InformationPageFragment;
 import ro.alynsampmobile.launcher.ui.fragment.ServersPageFragment;
 import ro.alynsampmobile.launcher.ui.fragment.SettingsPageFragment;
@@ -78,15 +72,7 @@ public class MainActivity extends AppCompatActivity {
                 .replace(R.id.fragmentContainer, InformationPageFragment.class, null)
                 .commit();
 
-        // show rating dialog
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-        boolean hasRated = prefs.getBoolean("hasRated", false);
-        if (!hasRated) {
-            RateUsDialog rateUsDialog = new RateUsDialog(MainActivity.this);
-            Objects.requireNonNull(rateUsDialog.getWindow()).setBackgroundDrawable(new ColorDrawable(ContextCompat.getColor(MainActivity.this, android.R.color.transparent)));
-            rateUsDialog.setCancelable(false);
-            rateUsDialog.show();
-        }
+        // VEYRON: rate dialog disabled (sideloaded app, no Play Store listing)
 
         homeLayout.setOnClickListener(v -> {
             // check if home is already selected or not.
