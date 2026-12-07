@@ -1,0 +1,22 @@
+[
+  {
+    "question": "How do I connect to a server?",
+    "answer": "Open the Play tab, choose Server Browser or Favorite Servers, tap a server, enter your nickname (and password if required), then press Connect. You can also add any server manually with the Add Server button."
+  },
+  {
+    "question": "Does voice chat work on every server?",
+    "answer": "Voice chat requires the server to run a compatible SA-MP voice plugin (such as sampvoice). Enable Voice Chat in Settings and grant microphone permission when asked."
+  },
+  {
+    "question": "Which SA-MP versions are supported?",
+    "answer": "VEYRON MULTIPLAYER supports SA-MP 0.3.7 and 0.3.7-R4. SA-MP 0.3.DL uses a different protocol and is not supported."
+  },
+  {
+    "question": "The game shows a black screen or crashes on join. What should I do?",
+    "answer": "Make sure the GTA: San Andreas Android 2.10 game data files are installed in the app's game directory, then restart the app."
+  },
+  {
+    "question": "How do I report a bug?",
+    "answer": "Visit https://veyron-samp.com/ and use the contact or support channel provided there."
+  }
+]
