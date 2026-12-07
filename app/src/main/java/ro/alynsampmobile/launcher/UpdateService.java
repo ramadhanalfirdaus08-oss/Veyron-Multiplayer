@@ -137,9 +137,48 @@ public class UpdateService extends Service {
         Log.d("UpdateService", "checkUpdate()");
 
         if (Utils.OFFLINE_FIRST) {
-            // Offline-first build: no remote update manifest. Game data files
-            // are expected to be provided manually by the user.
-            mGameStatus = UpdateActivity.GameStatus.Updated;
+            // VEYRON offline-first: only the game-files manifest is fetched
+            // remotely (veyron-samp.com/update.json). App update / tester /
+            // ban checks stay disabled. If the manifest is unreachable the
+            // user is not blocked — the Files tab can retry the download.
+            setUpdateStatus(UpdateActivity.UpdateStatus.CheckUpdate);
+            try {
+                String out = Utils.getStringOutputByURL(Utils.update);
+                JSONObject data = new JSONObject(out);
+
+                mUpdateVersion = data.optString("game_version", "");
+                mUpdateFiles = new ArrayList<>();
+
+                mGameStatus = UpdateActivity.GameStatus.Undefined;
+                Message resetMsg = Message.obtain(mInHandler, 10);
+                resetMsg.replyTo = mMessenger;
+                if (mActivityMessenger != null) {
+                    try {
+                        mActivityMessenger.send(resetMsg);
+                    } catch (RemoteException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                String data_url = data.optString("game_files", "");
+                if (data_url.isEmpty()) {
+                    data_url = getSharedPreferences("samp_settings", Context.MODE_PRIVATE).getString("files_type", "none").equals("full") ?
+                            data.optString("full_list_url", "https://veyron-samp.com/game-files-full.json") : data.optString("lite_list_url", "https://veyron-samp.com/game-files-standard.json");
+                }
+                String samp_data_url = data.optString("samp_list_url", "");
+
+                checkGameFilesUpdate(data_url, samp_data_url);
+
+                mGameStatus = isGameFilesUpdateExists()
+                        ? UpdateActivity.GameStatus.GameFilesUpdateRequired
+                        : UpdateActivity.GameStatus.Updated;
+            } catch (Exception e) {
+                Log.w("UpdateService", "Game files manifest unreachable: " + e.getMessage());
+                mUpdateFiles = new ArrayList<>();
+                mGameStatus = UpdateActivity.GameStatus.Updated;
+            }
+
+            setUpdateStatus(UpdateActivity.UpdateStatus.Undefined);
             Message outMsg = Message.obtain(mInHandler, 5);
             outMsg.getData().putString(NotificationCompat.CATEGORY_STATUS, mGameStatus.name());
             outMsg.replyTo = mMessenger;

@@ -78,6 +78,37 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/filesLayout"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <ImageView
+                android:id="@+id/filesImage"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="@string/files"
+                android:src="@drawable/files_icon" />
+
+            <TextView
+                android:id="@+id/filesTxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/montserrat_bold"
+                android:text="@string/files"
+                android:textColor="@color/files"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/settingsLayout"
             android:layout_width="match_parent"
             android:layout_height="0dp"

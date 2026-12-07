@@ -19,6 +19,7 @@ import androidx.core.content.ContextCompat;
 import com.google.android.material.textview.MaterialTextView;
 import com.joom.paranoid.Obfuscate;
 
+import ro.alynsampmobile.launcher.ui.fragment.FilesPageFragment;
 import ro.alynsampmobile.launcher.ui.fragment.InformationPageFragment;
 import ro.alynsampmobile.launcher.ui.fragment.ServersPageFragment;
 import ro.alynsampmobile.launcher.ui.fragment.SettingsPageFragment;
@@ -47,16 +48,19 @@ public class MainActivity extends AppCompatActivity {
 
         final LinearLayout homeLayout = findViewById(R.id.homeLayout);
         final LinearLayout playLayout = findViewById(R.id.playLayout);
+        final LinearLayout filesLayout = findViewById(R.id.filesLayout);
         final LinearLayout settingsLayout = findViewById(R.id.settingsLayout);
         final LinearLayout supportLayout = findViewById(R.id.supportLayout);
 
         final ImageView homeImage = findViewById(R.id.homeImage);
         final ImageView playImage = findViewById(R.id.playImage);
+        final ImageView filesImage = findViewById(R.id.filesImage);
         final ImageView settingsImage = findViewById(R.id.settingsImage);
         final ImageView supportImage = findViewById(R.id.supportImage);
 
         final TextView homeTxt = findViewById(R.id.homeTxt);
         final TextView playTxt = findViewById(R.id.playTxt);
+        final TextView filesTxt = findViewById(R.id.filesTxt);
         final TextView settingsTxt = findViewById(R.id.settingsTxt);
         final TextView supportTxt = findViewById(R.id.supportTxt);
 
@@ -85,14 +89,17 @@ public class MainActivity extends AppCompatActivity {
 
                 // unselect other tabs expect home tab
                 playTxt.setVisibility(View.GONE);
+                filesTxt.setVisibility(View.GONE);
                 settingsTxt.setVisibility(View.GONE);
                 supportTxt.setVisibility(View.GONE);
 
                 playImage.setImageResource(R.drawable.play_icon);
+                filesImage.setImageResource(R.drawable.files_icon);
                 settingsImage.setImageResource(R.drawable.settings_icon);
                 supportImage.setImageResource(R.drawable.support_icon);
 
                 playLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
+                filesLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
                 settingsLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
                 supportLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
 
@@ -123,14 +130,17 @@ public class MainActivity extends AppCompatActivity {
 
                 // unselect other tabs expect play tab
                 homeTxt.setVisibility(View.GONE);
+                filesTxt.setVisibility(View.GONE);
                 settingsTxt.setVisibility(View.GONE);
                 supportTxt.setVisibility(View.GONE);
 
                 homeImage.setImageResource(R.drawable.home_icon);
+                filesImage.setImageResource(R.drawable.files_icon);
                 settingsImage.setImageResource(R.drawable.settings_icon);
                 supportImage.setImageResource(R.drawable.support_icon);
 
                 homeLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
+                filesLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
                 settingsLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
                 supportLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
 
@@ -151,9 +161,50 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        filesLayout.setOnClickListener(v -> {
+            // check if files tab is already selected or not.
+            if (selectedTab != 3) {
+                // set files fragment
+                getSupportFragmentManager().beginTransaction()
+                        .setReorderingAllowed(true)
+                        .replace(R.id.fragmentContainer, FilesPageFragment.class, null)
+                        .commit();
+
+                // unselect other tabs expect files tab
+                homeTxt.setVisibility(View.GONE);
+                playTxt.setVisibility(View.GONE);
+                settingsTxt.setVisibility(View.GONE);
+                supportTxt.setVisibility(View.GONE);
+
+                homeImage.setImageResource(R.drawable.home_icon);
+                playImage.setImageResource(R.drawable.play_icon);
+                settingsImage.setImageResource(R.drawable.settings_icon);
+                supportImage.setImageResource(R.drawable.support_icon);
+
+                homeLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
+                playLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
+                settingsLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
+                supportLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
+
+                // select files tab
+                filesTxt.setVisibility(View.VISIBLE);
+                filesImage.setImageResource(R.drawable.files_selected_icon);
+                filesLayout.setBackgroundResource(R.drawable.round_back_navbg);
+
+                // create animation
+                ScaleAnimation scaleAnimation = new ScaleAnimation(0.8f, 1.0f, 1f, 1f, Animation.RELATIVE_TO_SELF, 0.0f, Animation.RELATIVE_TO_SELF, 0.0f);
+                scaleAnimation.setDuration(200);
+                scaleAnimation.setFillAfter(true);
+                filesLayout.startAnimation(scaleAnimation);
+
+                // set 3rd tab as selected tab
+                selectedTab = 3;
+            }
+        });
+
         settingsLayout.setOnClickListener(v -> {
             // check if settings tab is already selected or not.
-            if (selectedTab != 3) {
+            if (selectedTab != 4) {
                 // set settings fragment
                 getSupportFragmentManager().beginTransaction()
                         .setReorderingAllowed(true)
@@ -163,14 +214,17 @@ public class MainActivity extends AppCompatActivity {
                 // unselect other tabs expect settings tab
                 homeTxt.setVisibility(View.GONE);
                 playTxt.setVisibility(View.GONE);
+                filesTxt.setVisibility(View.GONE);
                 supportTxt.setVisibility(View.GONE);
 
                 homeImage.setImageResource(R.drawable.home_icon);
                 playImage.setImageResource(R.drawable.play_icon);
+                filesImage.setImageResource(R.drawable.files_icon);
                 supportImage.setImageResource(R.drawable.support_icon);
 
                 homeLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
                 playLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
+                filesLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
                 supportLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
 
                 // select home tab
@@ -184,8 +238,8 @@ public class MainActivity extends AppCompatActivity {
                 scaleAnimation.setFillAfter(true);
                 settingsLayout.startAnimation(scaleAnimation);
 
-                // set 3rd tab as selected tab
-                selectedTab = 3;
+                // set 4th tab as selected tab
+                selectedTab = 4;
 
                 /*try {
                     if (interstitialAd.isReady()) {
@@ -201,7 +255,7 @@ public class MainActivity extends AppCompatActivity {
 
         supportLayout.setOnClickListener(v -> {
             // check if support tab is already selected or not.
-            if (selectedTab != 4) {
+            if (selectedTab != 5) {
                 // set support fragment
                 getSupportFragmentManager().beginTransaction()
                         .setReorderingAllowed(true)
@@ -211,14 +265,17 @@ public class MainActivity extends AppCompatActivity {
                 // unselect other tabs expect support tab
                 homeTxt.setVisibility(View.GONE);
                 playTxt.setVisibility(View.GONE);
+                filesTxt.setVisibility(View.GONE);
                 settingsTxt.setVisibility(View.GONE);
 
                 homeImage.setImageResource(R.drawable.home_icon);
                 playImage.setImageResource(R.drawable.play_icon);
+                filesImage.setImageResource(R.drawable.files_icon);
                 settingsImage.setImageResource(R.drawable.settings_icon);
 
                 homeLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
                 playLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
+                filesLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
                 settingsLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
 
                 // select home tab
@@ -232,8 +289,8 @@ public class MainActivity extends AppCompatActivity {
                 scaleAnimation.setFillAfter(true);
                 supportLayout.startAnimation(scaleAnimation);
 
-                // set 4th tab as selected tab
-                selectedTab = 4;
+                // set 5th tab as selected tab
+                selectedTab = 5;
             }
         });
     }

@@ -1,0 +1,11 @@
+{
+  "files": [
+    {
+      "name": "contoh-file.bin",
+      "path": "contoh-folder/contoh-file.bin",
+      "size": 12345,
+      "url": "https://veyron-samp.com/gamedata/contoh-folder/contoh-file.bin",
+      "gpu": "all"
+    }
+  ]
+}
