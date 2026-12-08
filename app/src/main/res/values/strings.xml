@@ -60,6 +60,7 @@
     <string name="full">FULL</string>
     <string name="partners_servers">Browser Server</string>
     <string name="favorite_servers">Server Favoritmu</string>
+    <string name="openmp_servers">Server Open.mp</string>
     <string name="offline_mode">Mode Offline GTA: SA</string>
     <string name="game_version">Game Version</string>
     <string name="mod_loader">Mod Loader</string>

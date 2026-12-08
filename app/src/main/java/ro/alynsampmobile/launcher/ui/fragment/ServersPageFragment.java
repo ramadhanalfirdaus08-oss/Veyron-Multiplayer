@@ -78,6 +78,7 @@ public class ServersPageFragment extends Fragment {
             menuList = new ArrayList<>();
             menuList.add(new ServerPickerAdapter.DataClass(getString(R.string.partners_servers), R.drawable.partners));
             menuList.add(new ServerPickerAdapter.DataClass(getString(R.string.favorite_servers), R.drawable.favorite));
+            menuList.add(new ServerPickerAdapter.DataClass(getString(R.string.openmp_servers), R.drawable.openmp_icon));
             menuList.add(new ServerPickerAdapter.DataClass(getString(R.string.offline_mode), R.drawable.offline));
         }
         return menuList;
@@ -102,6 +103,8 @@ public class ServersPageFragment extends Fragment {
             selectedFragment = new HostedServersFragment();
         } else if (title.equals(getString(R.string.favorite_servers))) {
             selectedFragment = new FavoriteServersFragment();
+        } else if (title.equals(getString(R.string.openmp_servers))) {
+            selectedFragment = new OpenMpServersFragment();
         } else if (title.equals(getString(R.string.offline_mode))) {
             AlertDialog alertDialog = new AlertDialog.Builder(getContext())
                     .setTitle(R.string.offline_mode)
