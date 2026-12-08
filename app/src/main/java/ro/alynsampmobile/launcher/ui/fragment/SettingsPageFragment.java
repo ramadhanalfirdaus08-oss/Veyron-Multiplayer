@@ -2,18 +2,13 @@ package ro.alynsampmobile.launcher.ui.fragment;
 
 import android.content.Context;
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.CompoundButton;
-import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.Switch;
 
 import androidx.annotation.NonNull;
@@ -23,29 +18,20 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
-import com.google.android.material.textfield.TextInputEditText;
 import com.joom.paranoid.Obfuscate;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Function;
 
 import ro.alynsampmobile.launcher.R;
-import ro.alynsampmobile.launcher.SplashActivity;
 import ro.alynsampmobile.launcher.utils.Utils;
 
 @Obfuscate
 public class SettingsPageFragment extends Fragment {
-    private MaterialAutoCompleteTextView samp_version, game_version;
-    private Switch voice, timestamp, fullscreen, displayfps, systemkeyboard, cleo, aml, monet, modloader, modify_files;
+    private MaterialAutoCompleteTextView samp_version;
     private Switch toggleReconnect, toggleFullscreen, toggleFps, toggleTimestamp, toggleModify, toggleCleo, toggleAml, toggleModloader;
-    private MaterialButton data_full, data_lite, restore_button;
-    private MaterialButton chat_minus, chat_strings, chat_plus;
-    private TextInputEditText chatposx, chatposy, chatsizex, chatsizey, fontsize;
+    private MaterialButton restore_button;
     private SharedPreferences settings_prefs;
-
-    private LinearLayout mods_layout;
-    private RelativeLayout game_version_layout;
 
     public SettingsPageFragment() {
     }
@@ -67,7 +53,7 @@ public class SettingsPageFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         view.findViewById(R.id.sampIcon).setOnClickListener(v ->
-                showOptionInfo("SA-MP Version", "Select whichever SA-MP version you prefer from the dropdown."));
+                showOptionInfo("Versi SA-MP", "Pilih versi SA-MP yang kamu mau dari dropdown."));
 
         view.findViewById(R.id.restore_button).setOnClickListener(v ->
                 showAlertDialog("Yakin mau kembalikan pengaturan default?", (dialog, which) -> {
@@ -79,20 +65,6 @@ public class SettingsPageFragment extends Fragment {
 
     private void initViews(View view) {
         samp_version = view.findViewById(R.id.samp_version);
-        game_version = view.findViewById(R.id.game_version);
-        game_version_layout = view.findViewById(R.id.game_version_layout);
-        voice = view.findViewById(R.id.voice_switch);
-        timestamp = view.findViewById(R.id.timestamp_switch);
-        fullscreen = view.findViewById(R.id.fullscreen_switch);
-        displayfps = view.findViewById(R.id.displayfps_switch);
-        systemkeyboard = view.findViewById(R.id.systemkeyboard_switch);
-        mods_layout = view.findViewById(R.id.mods_layout);
-        cleo = view.findViewById(R.id.cleo_switch);
-        aml = view.findViewById(R.id.aml_switch);
-        monet = view.findViewById(R.id.monet_switch);
-        modloader = view.findViewById(R.id.modloader_switch);
-        modify_files = view.findViewById(R.id.modify_switch);
-
         toggleReconnect = view.findViewById(R.id.toggle_reconnect);
         toggleFullscreen = view.findViewById(R.id.toggle_fullscreen);
         toggleFps = view.findViewById(R.id.toggle_fps);
@@ -101,19 +73,7 @@ public class SettingsPageFragment extends Fragment {
         toggleCleo = view.findViewById(R.id.toggle_cleo);
         toggleAml = view.findViewById(R.id.toggle_aml);
         toggleModloader = view.findViewById(R.id.toggle_modloader);
-
-        data_full = view.findViewById(R.id.data_full);
-        data_lite = view.findViewById(R.id.data_lite);
         restore_button = view.findViewById(R.id.restore_button);
-        chat_minus = view.findViewById(R.id.chat_minus);
-        chat_strings = view.findViewById(R.id.chat_strings);
-        chat_plus = view.findViewById(R.id.chat_plus);
-        chatposx = view.findViewById(R.id.chatposx);
-        chatposy = view.findViewById(R.id.chatposy);
-        chatsizex = view.findViewById(R.id.chatsizex);
-        chatsizey = view.findViewById(R.id.chatsizey);
-
-        fontsize = view.findViewById(R.id.fontsize);
     }
 
     private void setupListeners() {
@@ -123,38 +83,25 @@ public class SettingsPageFragment extends Fragment {
         samp_version.setText(items[settings_prefs.getInt("samp_version", 0)], false);
         samp_version.setOnItemClickListener((adapterView, v, i, l) -> savePreference("samp_version", i));
 
-        savePreference("game_version", 0);
-        game_version_layout.setVisibility(View.GONE);
-
         setupSwitchListeners();
     }
 
     private void setupSwitchListeners() {
         Map<CompoundButton, String> switchMap = new HashMap<>();
-        switchMap.put(systemkeyboard, "system_keyboard");
-        switchMap.put(timestamp, "timestamp");
-        switchMap.put(fullscreen, "fullscreen");
-        switchMap.put(displayfps, "display_fps");
-        switchMap.put(voice, "voice_chat");
-        switchMap.put(cleo, "cleo_scripts");
-        switchMap.put(aml, "aml_scripts");
-        switchMap.put(monet, "monet_scripts");
-        switchMap.put(modloader, "modloader");
-
-        if (toggleReconnect != null) switchMap.put(toggleReconnect, "auto_reconnect");
-        if (toggleFullscreen != null) switchMap.put(toggleFullscreen, "fullscreen");
-        if (toggleFps != null) switchMap.put(toggleFps, "display_fps");
-        if (toggleTimestamp != null) switchMap.put(toggleTimestamp, "timestamp");
-        if (toggleModify != null) switchMap.put(toggleModify, "modify_files");
-        if (toggleCleo != null) switchMap.put(toggleCleo, "cleo_scripts");
-        if (toggleAml != null) switchMap.put(toggleAml, "aml_scripts");
-        if (toggleModloader != null) switchMap.put(toggleModloader, "modloader");
+        switchMap.put(toggleReconnect, "auto_reconnect");
+        switchMap.put(toggleFullscreen, "fullscreen");
+        switchMap.put(toggleFps, "display_fps");
+        switchMap.put(toggleTimestamp, "timestamp");
+        switchMap.put(toggleModify, "modify_files");
+        switchMap.put(toggleCleo, "cleo_scripts");
+        switchMap.put(toggleAml, "aml_scripts");
+        switchMap.put(toggleModloader, "modloader");
 
         for (Map.Entry<CompoundButton, String> entry : switchMap.entrySet()) {
             setupSwitch(entry.getKey(), entry.getValue());
         }
 
-        setupSwitchWithWarning(modify_files);
+        setupSwitchWithWarning(toggleModify);
     }
 
     private void setupSwitch(CompoundButton switchButton, String key) {
@@ -169,7 +116,7 @@ public class SettingsPageFragment extends Fragment {
 
         switchButton.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked && buttonView.isPressed()) {
-                showAlertDialog("If you enable this feature, the launcher will not ask you to update game files anymore. If you face crashes, disable this option and update game files!",
+                showAlertDialog("Jika kamu aktifkan fitur ini, launcher tidak akan minta update game files lagi. Kalau crash, matikan fitur ini dan update game files!",
                         (dialog, which) -> dialog.dismiss(), (dialog, which) -> {
                             switchButton.setChecked(false);
                             dialog.dismiss();
@@ -181,39 +128,18 @@ public class SettingsPageFragment extends Fragment {
 
     private void setWidgetsForSettings() {
         Map<CompoundButton, String> switchMap = new HashMap<>();
-        switchMap.put(systemkeyboard, "system_keyboard");
-        switchMap.put(timestamp, "timestamp");
-        switchMap.put(fullscreen, "fullscreen");
-        switchMap.put(displayfps, "display_fps");
-        switchMap.put(voice, "voice_chat");
-        switchMap.put(cleo, "cleo_scripts");
-        switchMap.put(aml, "aml_scripts");
-        switchMap.put(monet, "monet_scripts");
-        switchMap.put(modloader, "modloader");
-        switchMap.put(modify_files, "modify_files");
-
-        if (toggleReconnect != null) switchMap.put(toggleReconnect, "auto_reconnect");
-        if (toggleFullscreen != null) switchMap.put(toggleFullscreen, "fullscreen");
-        if (toggleFps != null) switchMap.put(toggleFps, "display_fps");
-        if (toggleTimestamp != null) switchMap.put(toggleTimestamp, "timestamp");
-        if (toggleModify != null) switchMap.put(toggleModify, "modify_files");
-        if (toggleCleo != null) switchMap.put(toggleCleo, "cleo_scripts");
-        if (toggleAml != null) switchMap.put(toggleAml, "aml_scripts");
-        if (toggleModloader != null) switchMap.put(toggleModloader, "modloader");
-
-        if (settings_prefs.getInt("game_version", 0) == 0) {
-            mods_layout.setVisibility(View.GONE);
-        } else {
-            mods_layout.setVisibility(View.VISIBLE);
-        }
+        switchMap.put(toggleReconnect, "auto_reconnect");
+        switchMap.put(toggleFullscreen, "fullscreen");
+        switchMap.put(toggleFps, "display_fps");
+        switchMap.put(toggleTimestamp, "timestamp");
+        switchMap.put(toggleModify, "modify_files");
+        switchMap.put(toggleCleo, "cleo_scripts");
+        switchMap.put(toggleAml, "aml_scripts");
+        switchMap.put(toggleModloader, "modloader");
 
         for (Map.Entry<CompoundButton, String> entry : switchMap.entrySet()) {
             entry.getKey().setChecked(settings_prefs.getBoolean(entry.getValue(), false));
         }
-
-        String fileType = settings_prefs.getString("files_type", "none");
-        data_full.setChecked("full".equals(fileType));
-        data_lite.setChecked("lite".equals(fileType));
     }
 
     private void savePreference(String key, Object value) {
@@ -230,10 +156,10 @@ public class SettingsPageFragment extends Fragment {
 
     private void showAlertDialog(String message, DialogInterface.OnClickListener positiveListener, DialogInterface.OnClickListener negativeListener) {
         new AlertDialog.Builder(requireActivity())
-                .setTitle("Warning:")
+                .setTitle("Peringatan:")
                 .setMessage(message)
                 .setPositiveButton("Oke", positiveListener)
-                .setNegativeButton("Cancel", negativeListener)
+                .setNegativeButton("Batal", negativeListener)
                 .show();
     }
 
