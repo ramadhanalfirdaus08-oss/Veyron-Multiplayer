@@ -16,7 +16,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.content.ContextCompat;
 
-import com.google.android.material.textview.MaterialTextView;
 import com.joom.paranoid.Obfuscate;
 
 import ro.alynsampmobile.launcher.ui.fragment.FilesPageFragment;
@@ -24,6 +23,7 @@ import ro.alynsampmobile.launcher.ui.fragment.InformationPageFragment;
 import ro.alynsampmobile.launcher.ui.fragment.ServersPageFragment;
 import ro.alynsampmobile.launcher.ui.fragment.SettingsPageFragment;
 import ro.alynsampmobile.launcher.ui.fragment.SupportPageFragment;
+import ro.alynsampmobile.launcher.ui.fragment.UpdatesFragment;
 import ro.alynsampmobile.launcher.utils.Utils;
 
 @Obfuscate
@@ -44,25 +44,26 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        ((MaterialTextView) findViewById(R.id.ahahaha)).setText(Utils.copyright);
-
         final LinearLayout homeLayout = findViewById(R.id.homeLayout);
-        final LinearLayout playLayout = findViewById(R.id.playLayout);
+        final LinearLayout serverLayout = findViewById(R.id.serverLayout);
         final LinearLayout filesLayout = findViewById(R.id.filesLayout);
+        final LinearLayout updatesLayout = findViewById(R.id.updatesLayout);
         final LinearLayout settingsLayout = findViewById(R.id.settingsLayout);
-        final LinearLayout supportLayout = findViewById(R.id.supportLayout);
+        final LinearLayout aboutLayout = findViewById(R.id.aboutLayout);
 
         final ImageView homeImage = findViewById(R.id.homeImage);
-        final ImageView playImage = findViewById(R.id.playImage);
+        final ImageView serverImage = findViewById(R.id.serverImage);
         final ImageView filesImage = findViewById(R.id.filesImage);
+        final ImageView updatesImage = findViewById(R.id.updatesImage);
         final ImageView settingsImage = findViewById(R.id.settingsImage);
-        final ImageView supportImage = findViewById(R.id.supportImage);
+        final ImageView aboutImage = findViewById(R.id.aboutImage);
 
         final TextView homeTxt = findViewById(R.id.homeTxt);
-        final TextView playTxt = findViewById(R.id.playTxt);
+        final TextView serverTxt = findViewById(R.id.serverTxt);
         final TextView filesTxt = findViewById(R.id.filesTxt);
+        final TextView updatesTxt = findViewById(R.id.updatesTxt);
         final TextView settingsTxt = findViewById(R.id.settingsTxt);
-        final TextView supportTxt = findViewById(R.id.supportTxt);
+        final TextView aboutTxt = findViewById(R.id.aboutTxt);
 
         if (Utils.isTester(this)) {
             new AlertDialog.Builder(this).setTitle("Tester")
@@ -70,229 +71,137 @@ public class MainActivity extends AppCompatActivity {
                     .setPositiveButton("Oke", null).setCancelable(false).show();
         }
 
-        // set home fragment by default
         getSupportFragmentManager().beginTransaction()
                 .setReorderingAllowed(true)
                 .replace(R.id.fragmentContainer, InformationPageFragment.class, null)
                 .commit();
 
-        // VEYRON: rate dialog disabled (sideloaded app, no Play Store listing)
-
         homeLayout.setOnClickListener(v -> {
-            // check if home is already selected or not.
             if (selectedTab != 1) {
-                // set home fragment
                 getSupportFragmentManager().beginTransaction()
                         .setReorderingAllowed(true)
                         .replace(R.id.fragmentContainer, InformationPageFragment.class, null)
                         .commit();
-
-                // unselect other tabs expect home tab
-                playTxt.setVisibility(View.GONE);
-                filesTxt.setVisibility(View.GONE);
-                settingsTxt.setVisibility(View.GONE);
-                supportTxt.setVisibility(View.GONE);
-
-                playImage.setImageResource(R.drawable.play_icon);
-                filesImage.setImageResource(R.drawable.files_icon);
-                settingsImage.setImageResource(R.drawable.settings_icon);
-                supportImage.setImageResource(R.drawable.support_icon);
-
-                playLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                filesLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                settingsLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                supportLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-
-                // select home tab
-                homeTxt.setVisibility(View.VISIBLE);
-                homeImage.setImageResource(R.drawable.home_selected_icon);
-                homeLayout.setBackgroundResource(R.drawable.round_back_navbg);
-
-                // create animation
-                ScaleAnimation scaleAnimation = new ScaleAnimation(0.8f, 1.0f, 1f, 1f, Animation.RELATIVE_TO_SELF, 0.0f, Animation.RELATIVE_TO_SELF, 0.0f);
-                scaleAnimation.setDuration(200);
-                scaleAnimation.setFillAfter(true);
-                homeLayout.startAnimation(scaleAnimation);
-
-                // set 1st tab as selected tab
+                resetAllTabs();
+                selectTab(homeLayout, homeImage, homeTxt, "#2E7BFF");
                 selectedTab = 1;
             }
         });
 
-        playLayout.setOnClickListener(v -> {
-            // check if play tab is already selected or not.
+        serverLayout.setOnClickListener(v -> {
             if (selectedTab != 2) {
-                // set play fragment
                 getSupportFragmentManager().beginTransaction()
                         .setReorderingAllowed(true)
                         .replace(R.id.fragmentContainer, ServersPageFragment.class, null)
                         .commit();
-
-                // unselect other tabs expect play tab
-                homeTxt.setVisibility(View.GONE);
-                filesTxt.setVisibility(View.GONE);
-                settingsTxt.setVisibility(View.GONE);
-                supportTxt.setVisibility(View.GONE);
-
-                homeImage.setImageResource(R.drawable.home_icon);
-                filesImage.setImageResource(R.drawable.files_icon);
-                settingsImage.setImageResource(R.drawable.settings_icon);
-                supportImage.setImageResource(R.drawable.support_icon);
-
-                homeLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                filesLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                settingsLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                supportLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-
-                // select home tab
-                playTxt.setVisibility(View.VISIBLE);
-                playImage.setImageResource(R.drawable.play_selected_icon);
-                playLayout.setBackgroundResource(R.drawable.round_back_navbg);
-
-                // create animation
-                ScaleAnimation scaleAnimation = new ScaleAnimation(0.8f, 1.0f, 1f, 1f, Animation.RELATIVE_TO_SELF, 1.0f, Animation.RELATIVE_TO_SELF, 0.0f);
-                scaleAnimation.setDuration(200);
-                scaleAnimation.setFillAfter(true);
-                playLayout.startAnimation(scaleAnimation);
-
-                // set 2nd tab as selected tab
+                resetAllTabs();
+                selectTab(serverLayout, serverImage, serverTxt, "#2E7BFF");
                 selectedTab = 2;
-
             }
         });
 
         filesLayout.setOnClickListener(v -> {
-            // check if files tab is already selected or not.
             if (selectedTab != 3) {
-                // set files fragment
                 getSupportFragmentManager().beginTransaction()
                         .setReorderingAllowed(true)
                         .replace(R.id.fragmentContainer, FilesPageFragment.class, null)
                         .commit();
-
-                // unselect other tabs expect files tab
-                homeTxt.setVisibility(View.GONE);
-                playTxt.setVisibility(View.GONE);
-                settingsTxt.setVisibility(View.GONE);
-                supportTxt.setVisibility(View.GONE);
-
-                homeImage.setImageResource(R.drawable.home_icon);
-                playImage.setImageResource(R.drawable.play_icon);
-                settingsImage.setImageResource(R.drawable.settings_icon);
-                supportImage.setImageResource(R.drawable.support_icon);
-
-                homeLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                playLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                settingsLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                supportLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-
-                // select files tab
-                filesTxt.setVisibility(View.VISIBLE);
-                filesImage.setImageResource(R.drawable.files_selected_icon);
-                filesLayout.setBackgroundResource(R.drawable.round_back_navbg);
-
-                // create animation
-                ScaleAnimation scaleAnimation = new ScaleAnimation(0.8f, 1.0f, 1f, 1f, Animation.RELATIVE_TO_SELF, 0.0f, Animation.RELATIVE_TO_SELF, 0.0f);
-                scaleAnimation.setDuration(200);
-                scaleAnimation.setFillAfter(true);
-                filesLayout.startAnimation(scaleAnimation);
-
-                // set 3rd tab as selected tab
+                resetAllTabs();
+                selectTab(filesLayout, filesImage, filesTxt, "#E10600");
                 selectedTab = 3;
             }
         });
 
-        settingsLayout.setOnClickListener(v -> {
-            // check if settings tab is already selected or not.
+        updatesLayout.setOnClickListener(v -> {
             if (selectedTab != 4) {
-                // set settings fragment
+                getSupportFragmentManager().beginTransaction()
+                        .setReorderingAllowed(true)
+                        .replace(R.id.fragmentContainer, UpdatesFragment.class, null)
+                        .commit();
+                resetAllTabs();
+                selectTab(updatesLayout, updatesImage, updatesTxt, "#2E7BFF");
+                selectedTab = 4;
+            }
+        });
+
+        settingsLayout.setOnClickListener(v -> {
+            if (selectedTab != 5) {
                 getSupportFragmentManager().beginTransaction()
                         .setReorderingAllowed(true)
                         .replace(R.id.fragmentContainer, SettingsPageFragment.class, null)
                         .commit();
-
-                // unselect other tabs expect settings tab
-                homeTxt.setVisibility(View.GONE);
-                playTxt.setVisibility(View.GONE);
-                filesTxt.setVisibility(View.GONE);
-                supportTxt.setVisibility(View.GONE);
-
-                homeImage.setImageResource(R.drawable.home_icon);
-                playImage.setImageResource(R.drawable.play_icon);
-                filesImage.setImageResource(R.drawable.files_icon);
-                supportImage.setImageResource(R.drawable.support_icon);
-
-                homeLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                playLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                filesLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                supportLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-
-                // select home tab
-                settingsTxt.setVisibility(View.VISIBLE);
-                settingsImage.setImageResource(R.drawable.settings_selected_icon);
-                settingsLayout.setBackgroundResource(R.drawable.round_back_navbg);
-
-                // create animation
-                ScaleAnimation scaleAnimation = new ScaleAnimation(0.8f, 1.0f, 1f, 1f, Animation.RELATIVE_TO_SELF, 1.0f, Animation.RELATIVE_TO_SELF, 0.0f);
-                scaleAnimation.setDuration(200);
-                scaleAnimation.setFillAfter(true);
-                settingsLayout.startAnimation(scaleAnimation);
-
-                // set 4th tab as selected tab
-                selectedTab = 4;
-
-                /*try {
-                    if (interstitialAd.isReady()) {
-                        interstitialAd.showAd();
-                    } else {
-                        Log.e("interstitialAd", "interstitialAd not ready!");
-                    }
-                } catch (Exception e) {
-                    Log.e("MainActivity", "Error showing interstitialAd: " + e.getMessage());
-                }*/
+                resetAllTabs();
+                selectTab(settingsLayout, settingsImage, settingsTxt, "#2E7BFF");
+                selectedTab = 5;
             }
         });
 
-        supportLayout.setOnClickListener(v -> {
-            // check if support tab is already selected or not.
-            if (selectedTab != 5) {
-                // set support fragment
+        aboutLayout.setOnClickListener(v -> {
+            if (selectedTab != 6) {
                 getSupportFragmentManager().beginTransaction()
                         .setReorderingAllowed(true)
                         .replace(R.id.fragmentContainer, SupportPageFragment.class, null)
                         .commit();
-
-                // unselect other tabs expect support tab
-                homeTxt.setVisibility(View.GONE);
-                playTxt.setVisibility(View.GONE);
-                filesTxt.setVisibility(View.GONE);
-                settingsTxt.setVisibility(View.GONE);
-
-                homeImage.setImageResource(R.drawable.home_icon);
-                playImage.setImageResource(R.drawable.play_icon);
-                filesImage.setImageResource(R.drawable.files_icon);
-                settingsImage.setImageResource(R.drawable.settings_icon);
-
-                homeLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                playLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                filesLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-                settingsLayout.setBackgroundColor(ContextCompat.getColor(MainActivity.this, android.R.color.transparent));
-
-                // select home tab
-                supportTxt.setVisibility(View.VISIBLE);
-                supportImage.setImageResource(R.drawable.support_selected_icon);
-                supportLayout.setBackgroundResource(R.drawable.round_back_navbg);
-
-                // create animation
-                ScaleAnimation scaleAnimation = new ScaleAnimation(0.8f, 1.0f, 1f, 1f, Animation.RELATIVE_TO_SELF, 1.0f, Animation.RELATIVE_TO_SELF, 0.0f);
-                scaleAnimation.setDuration(200);
-                scaleAnimation.setFillAfter(true);
-                supportLayout.startAnimation(scaleAnimation);
-
-                // set 5th tab as selected tab
-                selectedTab = 5;
+                resetAllTabs();
+                selectTab(aboutLayout, aboutImage, aboutTxt, "#2E7BFF");
+                selectedTab = 6;
             }
         });
+    }
+
+    private void resetAllTabs() {
+        LinearLayout homeLayout = findViewById(R.id.homeLayout);
+        LinearLayout serverLayout = findViewById(R.id.serverLayout);
+        LinearLayout filesLayout = findViewById(R.id.filesLayout);
+        LinearLayout updatesLayout = findViewById(R.id.updatesLayout);
+        LinearLayout settingsLayout = findViewById(R.id.settingsLayout);
+        LinearLayout aboutLayout = findViewById(R.id.aboutLayout);
+
+        ImageView homeImage = findViewById(R.id.homeImage);
+        ImageView serverImage = findViewById(R.id.serverImage);
+        ImageView filesImage = findViewById(R.id.filesImage);
+        ImageView updatesImage = findViewById(R.id.updatesImage);
+        ImageView settingsImage = findViewById(R.id.settingsImage);
+        ImageView aboutImage = findViewById(R.id.aboutImage);
+
+        TextView homeTxt = findViewById(R.id.homeTxt);
+        TextView serverTxt = findViewById(R.id.serverTxt);
+        TextView filesTxt = findViewById(R.id.filesTxt);
+        TextView updatesTxt = findViewById(R.id.updatesTxt);
+        TextView settingsTxt = findViewById(R.id.settingsTxt);
+        TextView aboutTxt = findViewById(R.id.aboutTxt);
+
+        homeLayout.setBackgroundColor(ContextCompat.getColor(this, android.R.color.transparent));
+        serverLayout.setBackgroundColor(ContextCompat.getColor(this, android.R.color.transparent));
+        filesLayout.setBackgroundColor(ContextCompat.getColor(this, android.R.color.transparent));
+        updatesLayout.setBackgroundColor(ContextCompat.getColor(this, android.R.color.transparent));
+        settingsLayout.setBackgroundColor(ContextCompat.getColor(this, android.R.color.transparent));
+        aboutLayout.setBackgroundColor(ContextCompat.getColor(this, android.R.color.transparent));
+
+        homeImage.clearColorFilter();
+        serverImage.clearColorFilter();
+        filesImage.clearColorFilter();
+        updatesImage.clearColorFilter();
+        settingsImage.clearColorFilter();
+        aboutImage.clearColorFilter();
+
+        homeTxt.setTextColor(0xFF888888);
+        serverTxt.setTextColor(0xFF888888);
+        filesTxt.setTextColor(0xFF888888);
+        updatesTxt.setTextColor(0xFF888888);
+        settingsTxt.setTextColor(0xFF888888);
+        aboutTxt.setTextColor(0xFF888888);
+    }
+
+    private void selectTab(LinearLayout layout, ImageView icon, TextView text, String accentColor) {
+        layout.setBackgroundResource(R.drawable.round_back_whiite10_20);
+        icon.setColorFilter(Integer.parseInt(accentColor.substring(2), 16) | 0xFF000000);
+        text.setTextColor(0xFFFFFFFF);
+
+        ScaleAnimation scaleAnimation = new ScaleAnimation(0.8f, 1.0f, 1f, 1f, Animation.RELATIVE_TO_SELF, 0.0f, Animation.RELATIVE_TO_SELF, 0.0f);
+        scaleAnimation.setDuration(200);
+        scaleAnimation.setFillAfter(true);
+        layout.startAnimation(scaleAnimation);
     }
 
     @Override

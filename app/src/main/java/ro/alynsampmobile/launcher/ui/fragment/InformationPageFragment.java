@@ -8,26 +8,38 @@ import android.os.Build;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.InputFilter;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.joom.paranoid.Obfuscate;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
 import ro.alynsampmobile.launcher.R;
+import ro.alynsampmobile.launcher.ui.adapter.ServerAdapter;
+import ro.alynsampmobile.launcher.utils.ServerModel;
 import ro.alynsampmobile.launcher.utils.Utils;
 
 @Obfuscate
 public class InformationPageFragment extends Fragment {
+
+    private ServerAdapter popularServerAdapter;
+    private List<ServerModel> popularServerList;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -38,24 +50,78 @@ public class InformationPageFragment extends Fragment {
             ambientLogo.setRenderEffect(RenderEffect.createBlurEffect(80f, 80f, Shader.TileMode.CLAMP));
         }
 
-        ImageView website = view.findViewById(R.id.icon_website);
-        ImageView changelogs = view.findViewById(R.id.icon_changelogs);
+        SharedPreferences settingsPrefs = requireActivity().getSharedPreferences("samp_settings", Context.MODE_PRIVATE);
+        String nickname = settingsPrefs.getString("nick_name", "");
+        TextView profileNickname = view.findViewById(R.id.profile_nickname);
+        if (!nickname.isEmpty()) {
+            profileNickname.setText(nickname);
+        }
 
-        website.setOnClickListener(v -> openUrl(Utils.web));
-        changelogs.setOnClickListener(v -> new AlertDialog.Builder(requireActivity()).setTitle("Changelog:").setMessage(Utils.getChangelog(requireContext())).setPositiveButton("Oke", (dialog, which) -> dialog.dismiss()).show());
+        View mainOnlineBtn = view.findViewById(R.id.main_online_btn);
+        mainOnlineBtn.setOnClickListener(v -> showQuickConnectDialog());
 
-        EditText addressInput = view.findViewById(R.id.quick_connect_address);
-        EditText nickInput = view.findViewById(R.id.quick_connect_nick);
-        View connectButton = view.findViewById(R.id.quick_connect_btn);
+        View mainOfflineBtn = view.findViewById(R.id.main_offline_btn);
+        mainOfflineBtn.setOnClickListener(v -> {
+            AlertDialog alertDialog = new AlertDialog.Builder(getContext())
+                    .setTitle("Mode Offline")
+                    .setMessage("Yakin mau main GTA: SA offline?")
+                    .setPositiveButton("Ya", (dialog, which) -> {
+                        requireActivity().getSharedPreferences("samp_settings", Context.MODE_PRIVATE).edit()
+                                .putBoolean("offline_mode", true).apply();
+                        try {
+                            Intent intent = new Intent(requireActivity(), ro.alynsampmobile.game.SAMP.class);
+                            intent.putExtra("extra_check", "alynsampmobile1337");
+                            requireActivity().startActivity(intent);
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    })
+                    .setNegativeButton("Tidak", null)
+                    .create();
+            alertDialog.show();
+        });
+
+        popularServerList = new ArrayList<>();
+        RecyclerView popularServersList = view.findViewById(R.id.popular_servers_list);
+        popularServersList.setLayoutManager(new LinearLayoutManager(getContext()));
+        popularServerAdapter = new ServerAdapter(getActivity(), popularServerList, true);
+        popularServersList.setAdapter(popularServerAdapter);
+
+        return view;
+    }
+
+    private void showQuickConnectDialog() {
+        View dialogView = LayoutInflater.from(getContext()).inflate(R.layout.layout_server_add, null);
+        EditText addressInput = dialogView.findViewById(R.id.address_input_text);
+        EditText nickInput = new EditText(getContext());
+        nickInput.setHint("Nickname");
+        nickInput.setSingleLine(true);
+        nickInput.setFilters(new InputFilter[]{new InputFilter.LengthFilter(24)});
+
+        LinearLayout container = new LinearLayout(getContext());
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setPadding(24, 24, 24, 24);
+        container.addView(addressInput);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        params.setMargins(0, 16, 0, 0);
+        container.addView(nickInput, params);
 
         SharedPreferences settingsPrefs = requireActivity().getSharedPreferences("samp_settings", Context.MODE_PRIVATE);
         nickInput.setText(settingsPrefs.getString("nick_name", ""));
 
-        connectButton.setOnClickListener(v -> quickConnect(
-                Objects.requireNonNull(addressInput.getText()).toString().trim(),
-                Objects.requireNonNull(nickInput.getText()).toString().trim()));
-
-        return view;
+        AlertDialog.Builder builder = new AlertDialog.Builder(requireActivity())
+                .setTitle("Main Online")
+                .setView(container)
+                .setPositiveButton("MAINKAN", (dialog, which) -> {
+                    String address = Objects.requireNonNull(addressInput.getText()).toString().trim();
+                    String nickname = Objects.requireNonNull(nickInput.getText()).toString().trim();
+                    quickConnect(address, nickname);
+                })
+                .setNegativeButton("Batal", null);
+        builder.show();
     }
 
     private void quickConnect(String address, String nickname) {
@@ -116,11 +182,6 @@ public class InformationPageFragment extends Fragment {
         } catch (Exception e) {
             e.printStackTrace();
         }
-    }
-
-    private void openUrl(String url) {
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-        startActivity(intent);
     }
 
     @Override

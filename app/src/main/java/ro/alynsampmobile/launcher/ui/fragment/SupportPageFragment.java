@@ -1,5 +1,7 @@
 package ro.alynsampmobile.launcher.ui.fragment;
 
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -36,6 +38,14 @@ public class SupportPageFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View rootView = inflater.inflate(R.layout.fragment_support_page, container, false);
 
+        ImageView discordIcon = rootView.findViewById(R.id.discord_icon);
+        ImageView githubIcon = rootView.findViewById(R.id.github_icon);
+        ImageView websiteIcon = rootView.findViewById(R.id.website_icon);
+
+        discordIcon.setOnClickListener(v -> openUrl(Utils.discord));
+        githubIcon.setOnClickListener(v -> openUrl(Utils.github));
+        websiteIcon.setOnClickListener(v -> openUrl(Utils.web));
+
         EditText searchEditText = rootView.findViewById(R.id.faqsearch);
         RecyclerView faqRecyclerView = rootView.findViewById(R.id.faqView);
         faqRecyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -56,7 +66,6 @@ public class SupportPageFragment extends Fragment {
 
             @Override
             public void onError(String errorMessage) {
-                // TODO Handle error
             }
         });
 
@@ -88,6 +97,11 @@ public class SupportPageFragment extends Fragment {
                     .collect(Collectors.toList());
             faqAdapter.submitList(filteredList);
         }
+    }
+
+    private void openUrl(String url) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+        startActivity(intent);
     }
 
     public static class FAQItem {
@@ -129,7 +143,8 @@ public class SupportPageFragment extends Fragment {
         @NonNull
         @Override
         public FAQViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.layout_faq_item, parent, false);
+            View itemView = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.layout_faq_item, parent, false);
             return new FAQViewHolder(itemView);
         }
 

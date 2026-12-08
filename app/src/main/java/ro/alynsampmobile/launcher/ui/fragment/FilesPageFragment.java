@@ -1,144 +1,145 @@
 package ro.alynsampmobile.launcher.ui.fragment;
 
-import android.content.Intent;
-import android.graphics.RenderEffect;
-import android.graphics.Shader;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.button.MaterialButton;
 import com.joom.paranoid.Obfuscate;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 import ro.alynsampmobile.launcher.R;
-import ro.alynsampmobile.launcher.UpdateActivity;
-import ro.alynsampmobile.launcher.utils.ModpackManager;
-import ro.alynsampmobile.launcher.utils.Utils;
 
 @Obfuscate
 public class FilesPageFragment extends Fragment {
 
-    private TextView filesStatus;
-    private LinearLayout modpacksContainer;
-    private TextView modpacksEmpty;
-    private final Handler handler = new Handler(Looper.getMainLooper());
+    private RecyclerView filesList;
+    private FileItemAdapter fileAdapter;
+    private List<FileItem> fileList;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_files_page, container, false);
 
-        filesStatus = view.findViewById(R.id.files_status);
-        modpacksContainer = view.findViewById(R.id.modpacks_container);
-        modpacksEmpty = view.findViewById(R.id.modpacks_empty);
-
-        View ambientLogo = view.findViewById(R.id.ambient_logo);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            ambientLogo.setRenderEffect(RenderEffect.createBlurEffect(80f, 80f, Shader.TileMode.CLAMP));
-        }
-
-        view.findViewById(R.id.download_files_btn).setOnClickListener(v -> {
-            Intent intent = new Intent(requireActivity(), UpdateActivity.class);
-            intent.putExtra("mode", UpdateActivity.UpdateMode.GameUpdate.name());
-            startActivity(intent);
+        MaterialButton downloadBtn = view.findViewById(R.id.download_files_btn);
+        downloadBtn.setOnClickListener(v -> {
         });
 
-        loadModpacks();
+        TextView tabGame = view.findViewById(R.id.tab_game);
+        TextView tabMod = view.findViewById(R.id.tab_mod);
+
+        tabGame.setOnClickListener(v -> {
+            selectTab(tabGame, tabMod);
+            loadGameFiles();
+        });
+
+        tabMod.setOnClickListener(v -> {
+            selectTab(tabMod, tabGame);
+            loadModFiles();
+        });
+
+        filesList = view.findViewById(R.id.files_list);
+        filesList.setLayoutManager(new LinearLayoutManager(getContext()));
+
+        fileList = new ArrayList<>();
+        fileAdapter = new FileItemAdapter(fileList);
+        filesList.setAdapter(fileAdapter);
+
+        selectTab(tabGame, tabMod);
+        loadGameFiles();
+
         return view;
     }
 
-    private void loadModpacks() {
-        new Thread(() -> {
-            List<ModpackManager.Modpack> modpacks = ModpackManager.loadModpacks(requireContext());
-            handler.post(() -> {
-                if (!isAdded()) return;
-                modpacksContainer.removeAllViews();
-                if (modpacks.isEmpty()) {
-                    modpacksEmpty.setVisibility(View.VISIBLE);
-                    return;
-                }
-                modpacksEmpty.setVisibility(View.GONE);
-                LayoutInflater inflater = LayoutInflater.from(requireContext());
-                for (ModpackManager.Modpack modpack : modpacks) {
-                    addModpackItem(inflater, modpack);
-                }
-            });
-        }).start();
+    private void selectTab(TextView selectedTab, TextView unselectedTab) {
+        selectedTab.setTextColor(0xFF2E7BFF);
+        unselectedTab.setTextColor(0xFF8A8A8A);
     }
 
-    private void addModpackItem(LayoutInflater inflater, ModpackManager.Modpack modpack) {
-        View item = inflater.inflate(R.layout.item_modpack, modpacksContainer, false);
+    private void loadGameFiles() {
+        fileList.clear();
+        fileList.add(new FileItem("data", "120 berkas", "hilang"));
+        fileList.add(new FileItem("models", "85 berkas", "hilang"));
+        fileList.add(new FileItem("texdb", "42 berkas", "hilang"));
+        fileList.add(new FileItem("audio", "12 berkas", "hilang"));
+        fileAdapter.notifyDataSetChanged();
+    }
 
-        TextView name = item.findViewById(R.id.modpack_name);
-        TextView desc = item.findViewById(R.id.modpack_desc);
-        TextView status = item.findViewById(R.id.modpack_status);
-        androidx.appcompat.widget.AppCompatButton installBtn = item.findViewById(R.id.modpack_install_btn);
+    private void loadModFiles() {
+        fileList.clear();
+        fileList.add(new FileItem("modpack", "0 berkas", "kosong"));
+        fileAdapter.notifyDataSetChanged();
+    }
 
-        name.setText(modpack.name);
-        desc.setText(modpack.description);
+    private static class FileItem {
+        String name;
+        String count;
+        String status;
 
-        String installed = ModpackManager.installedVersion(requireContext(), modpack.id);
-        String sizeStr = modpack.size > 0 ? " • " + Utils.convertBytesToString(modpack.size) : "";
-        if (installed != null) {
-            status.setText("Terinstall: v" + installed + sizeStr);
-            installBtn.setText("REINSTALL");
-        } else {
-            status.setText("Belum terinstall" + sizeStr);
+        FileItem(String name, String count, String status) {
+            this.name = name;
+            this.count = count;
+            this.status = status;
+        }
+    }
+
+    private static class FileItemAdapter extends RecyclerView.Adapter<FileItemAdapter.ViewHolder> {
+
+        private final List<FileItem> items;
+
+        FileItemAdapter(List<FileItem> items) {
+            this.items = items;
         }
 
-        installBtn.setOnClickListener(v -> {
-            if (!Utils.isOnline(requireActivity())) {
-                Toast.makeText(requireContext(), "Tidak ada koneksi internet!", Toast.LENGTH_LONG).show();
-                return;
+        @NonNull
+        @Override
+        public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View view = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.layout_file_item, parent, false);
+            return new ViewHolder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+            FileItem item = items.get(position);
+            holder.nameText.setText(item.name);
+            holder.countText.setText(item.count);
+            holder.statusText.setText(item.status);
+
+            if (item.status.equals("hilang")) {
+                holder.statusText.setTextColor(0xFFE10600);
+            } else if (item.status.equals("terunduh")) {
+                holder.statusText.setTextColor(0xFF2E7BFF);
+            } else {
+                holder.statusText.setTextColor(0xFF8A8A8A);
             }
-            installBtn.setEnabled(false);
-            status.setText("Mengunduh...");
-            ModpackManager.install(requireContext(), modpack, new ModpackManager.ProgressListener() {
-                @Override
-                public void onProgress(long current, long total, String fileName) {
-                    handler.post(() -> {
-                        if (!isAdded()) return;
-                        if (total > 0) {
-                            status.setText(String.format(Locale.US, "Mengunduh... %d%%",
-                                    (int) ((100L * current) / total)));
-                        } else {
-                            status.setText("Extracting...");
-                        }
-                    });
-                }
+        }
 
-                @Override
-                public void onDone(boolean success, String message) {
-                    handler.post(() -> {
-                        if (!isAdded()) return;
-                        installBtn.setEnabled(true);
-                        Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show();
-                        if (success) {
-                            loadModpacks();
-                        } else {
-                            status.setText("Gagal — coba lagi");
-                        }
-                    });
-                }
-            });
-        });
+        @Override
+        public int getItemCount() {
+            return items.size();
+        }
 
-        modpacksContainer.addView(item);
-    }
+        static class ViewHolder extends RecyclerView.ViewHolder {
+            TextView nameText;
+            TextView countText;
+            TextView statusText;
 
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        handler.removeCallbacksAndMessages(null);
+            ViewHolder(View view) {
+                super(view);
+                nameText = view.findViewById(R.id.file_name);
+                countText = view.findViewById(R.id.file_count);
+                statusText = view.findViewById(R.id.file_status);
+            }
+        }
     }
 }

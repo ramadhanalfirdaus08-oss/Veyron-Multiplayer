@@ -3,186 +3,212 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0B0D"
+    android:background="#05060A"
     android:orientation="horizontal">
 
+    <!-- Sidebar Navigation -->
     <LinearLayout
-        android:id="@+id/navRail"
-        android:layout_width="84dp"
+        android:id="@+id/sidebarNav"
+        android:layout_width="120dp"
         android:layout_height="match_parent"
-        android:background="#141417"
+        android:background="#0B0B0D"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingTop="12dp"
-        android:paddingBottom="12dp">
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
 
+        <!-- Logo VEYRON -->
+        <ImageView
+            android:id="@+id/sidebarLogo"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginBottom="24dp"
+            android:contentDescription="VEYRON Logo"
+            android:src="@drawable/veyron_logo" />
+
+        <!-- Beranda / Home -->
         <LinearLayout
             android:id="@+id/homeLayout"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:background="@drawable/round_back_navbg"
+            android:layout_height="wrap_content"
+            android:background="@drawable/round_back_whiite10_20"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
+            android:padding="12dp">
 
             <ImageView
                 android:id="@+id/homeImage"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:contentDescription="@string/home"
-                android:src="@drawable/home_selected_icon" />
+                android:contentDescription="Beranda"
+                android:src="@drawable/home_selected_icon"
+                android:tint="#2E7BFF" />
 
             <TextView
                 android:id="@+id/homeTxt"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="6dp"
                 android:fontFamily="@font/montserrat_bold"
-                android:text="@string/home"
-                android:textColor="@color/home"
-                android:textSize="10sp"
+                android:text="Beranda"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- Server -->
         <LinearLayout
-            android:id="@+id/playLayout"
+            android:id="@+id/serverLayout"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="wrap_content"
             android:background="@android:color/transparent"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
+            android:padding="12dp">
 
             <ImageView
-                android:id="@+id/playImage"
+                android:id="@+id/serverImage"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:contentDescription="@string/play"
-                android:src="@drawable/play_icon" />
+                android:contentDescription="Server"
+                android:src="@drawable/play_icon"
+                android:tint="#888888" />
 
             <TextView
-                android:id="@+id/playTxt"
+                android:id="@+id/serverTxt"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="6dp"
                 android:fontFamily="@font/montserrat_bold"
-                android:text="@string/play"
-                android:textColor="@color/play"
-                android:textSize="10sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
+                android:text="Server"
+                android:textColor="#888888"
+                android:textSize="11sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- Berkas / Files -->
         <LinearLayout
             android:id="@+id/filesLayout"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="wrap_content"
             android:background="@android:color/transparent"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
+            android:padding="12dp">
 
             <ImageView
                 android:id="@+id/filesImage"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:contentDescription="@string/files"
-                android:src="@drawable/files_icon" />
+                android:contentDescription="Berkas"
+                android:src="@drawable/files_icon"
+                android:tint="#888888" />
 
             <TextView
                 android:id="@+id/filesTxt"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="6dp"
                 android:fontFamily="@font/montserrat_bold"
-                android:text="@string/files"
-                android:textColor="@color/files"
-                android:textSize="10sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
+                android:text="Berkas"
+                android:textColor="#888888"
+                android:textSize="11sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- Pembaruan / Updates -->
         <LinearLayout
-            android:id="@+id/settingsLayout"
+            android:id="@+id/updatesLayout"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="wrap_content"
             android:background="@android:color/transparent"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
+            android:padding="12dp">
+
+            <ImageView
+                android:id="@+id/updatesImage"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="Pembaruan"
+                android:src="@drawable/ic_changelogs"
+                android:tint="#888888" />
+
+            <TextView
+                android:id="@+id/updatesTxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/montserrat_bold"
+                android:text="Pembaruan"
+                android:textColor="#888888"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Pengaturan / Settings -->
+        <LinearLayout
+            android:id="@+id/settingsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="12dp">
 
             <ImageView
                 android:id="@+id/settingsImage"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:contentDescription="@string/settings"
-                android:src="@drawable/settings_icon" />
+                android:contentDescription="Pengaturan"
+                android:src="@drawable/settings_icon"
+                android:tint="#888888" />
 
             <TextView
                 android:id="@+id/settingsTxt"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="6dp"
                 android:fontFamily="@font/montserrat_bold"
-                android:text="@string/settings"
-                android:textColor="@color/settings"
-                android:textSize="10sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
+                android:text="Pengaturan"
+                android:textColor="#888888"
+                android:textSize="11sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- Tentang / About -->
         <LinearLayout
-            android:id="@+id/supportLayout"
+            android:id="@+id/aboutLayout"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="wrap_content"
             android:background="@android:color/transparent"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
+            android:padding="12dp">
 
             <ImageView
-                android:id="@+id/supportImage"
+                android:id="@+id/aboutImage"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:contentDescription="@string/support"
-                android:src="@drawable/support_icon" />
+                android:contentDescription="Tentang"
+                android:src="@drawable/support_icon"
+                android:tint="#888888" />
 
             <TextView
-                android:id="@+id/supportTxt"
+                android:id="@+id/aboutTxt"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="6dp"
                 android:fontFamily="@font/montserrat_bold"
-                android:text="@string/support"
-                android:textColor="@color/support"
-                android:textSize="10sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
+                android:text="Tentang"
+                android:textColor="#888888"
+                android:textSize="11sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/ahahaha"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:fontFamily="sans-serif"
-            android:gravity="center"
-            android:maxLines="2"
-            android:text="ahahaha"
-            android:textColor="#555555"
-            android:textSize="7sp" />
     </LinearLayout>
 
+    <!-- Fragment Container -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentContainer"
         android:name="ro.alynsampmobile.launcher.ui.fragment.InformationPageFragment"
@@ -190,4 +216,5 @@
         android:layout_height="match_parent"
         android:layout_weight="1"
         tools:layout="@layout/fragment_information_page" />
+
 </LinearLayout>
