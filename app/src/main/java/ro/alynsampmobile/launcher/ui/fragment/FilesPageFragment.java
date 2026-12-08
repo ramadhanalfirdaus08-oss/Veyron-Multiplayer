@@ -1,6 +1,8 @@
 package ro.alynsampmobile.launcher.ui.fragment;
 
 import android.content.Intent;
+import android.graphics.RenderEffect;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -38,6 +40,11 @@ public class FilesPageFragment extends Fragment {
         filesStatus = view.findViewById(R.id.files_status);
         modpacksContainer = view.findViewById(R.id.modpacks_container);
         modpacksEmpty = view.findViewById(R.id.modpacks_empty);
+
+        View ambientLogo = view.findViewById(R.id.ambient_logo);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            ambientLogo.setRenderEffect(RenderEffect.createBlurEffect(80f, 80f, RenderEffect.TileMode.CLAMP));
+        }
 
         view.findViewById(R.id.download_files_btn).setOnClickListener(v -> {
             Intent intent = new Intent(requireActivity(), UpdateActivity.class);
