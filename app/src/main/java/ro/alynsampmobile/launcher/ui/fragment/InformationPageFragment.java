@@ -2,6 +2,9 @@ package ro.alynsampmobile.launcher.ui.fragment;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.RenderEffect;
+import android.graphics.Shader;
+import android.os.Build;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
@@ -30,11 +33,16 @@ public class InformationPageFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_information_page, container, false);
 
+        View ambientLogo = view.findViewById(R.id.ambient_logo);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            ambientLogo.setRenderEffect(RenderEffect.createBlurEffect(80f, 80f, Shader.TileMode.CLAMP));
+        }
+
         ImageView website = view.findViewById(R.id.icon_website);
         ImageView changelogs = view.findViewById(R.id.icon_changelogs);
 
         website.setOnClickListener(v -> openUrl(Utils.web));
-        changelogs.setOnClickListener(v -> new AlertDialog.Builder(requireActivity()).setTitle("Changelog:").setMessage(Utils.getChangelog(requireContext())).setPositiveButton("OK", (dialog, which) -> dialog.dismiss()).show());
+        changelogs.setOnClickListener(v -> new AlertDialog.Builder(requireActivity()).setTitle("Changelog:").setMessage(Utils.getChangelog(requireContext())).setPositiveButton("Oke", (dialog, which) -> dialog.dismiss()).show());
 
         EditText addressInput = view.findViewById(R.id.quick_connect_address);
         EditText nickInput = view.findViewById(R.id.quick_connect_nick);
@@ -52,7 +60,7 @@ public class InformationPageFragment extends Fragment {
 
     private void quickConnect(String address, String nickname) {
         if (!Utils.isOnline(requireActivity())) {
-            Toast.makeText(requireActivity(), "No internet connection!", Toast.LENGTH_LONG).show();
+            Toast.makeText(requireActivity(), "Tidak ada koneksi internet!", Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -62,7 +70,7 @@ public class InformationPageFragment extends Fragment {
         }
 
         if (address.isEmpty()) {
-            Toast.makeText(requireActivity(), "Enter a server address (HOST:PORT).", Toast.LENGTH_LONG).show();
+            Toast.makeText(requireActivity(), "Masukkan alamat server (HOST:PORT).", Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -72,17 +80,17 @@ public class InformationPageFragment extends Fragment {
 
         Pattern pattern = Pattern.compile("^(((?!-)[A-Za-z0-9-]{1,63}(?<!-)\\.)+[A-Za-z]{2,6}|localhost|(([0-9]{1,3}\\.){3})[0-9]{1,3}):[0-9]{1,5}$");
         if (!pattern.matcher(address).find()) {
-            Toast.makeText(requireActivity(), "Invalid server address.", Toast.LENGTH_LONG).show();
+            Toast.makeText(requireActivity(), "Alamat server tidak valid.", Toast.LENGTH_LONG).show();
             return;
         }
 
         if (nickname.isEmpty()) {
-            Toast.makeText(requireActivity(), "Please enter a nickname.", Toast.LENGTH_LONG).show();
+            Toast.makeText(requireActivity(), "Masukkan nickname.", Toast.LENGTH_LONG).show();
             return;
         }
 
         if (nickname.length() > 24) {
-            Toast.makeText(requireActivity(), "Nickname can't be longer than 24 characters.", Toast.LENGTH_LONG).show();
+            Toast.makeText(requireActivity(), "Nickname maksimal 24 karakter.", Toast.LENGTH_LONG).show();
             return;
         }
 

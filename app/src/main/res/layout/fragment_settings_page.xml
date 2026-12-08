@@ -4,12 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/settings">
+    android:background="@drawable/bg_ambient_glass">
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/_60sdp"
-        android:background="@color/settings"
+        android:background="@android:color/transparent"
         android:elevation="@dimen/_4sdp"
         android:padding="@dimen/_10sdp">
 
@@ -30,7 +30,7 @@
             android:layout_below="@id/Settings"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="@dimen/_10sdp"
-            android:background="@color/white" />
+            android:background="#26FFFFFF" />
     </RelativeLayout>
 
     <ScrollView
@@ -697,7 +697,7 @@
                         android:layout_centerVertical="true"
                         android:layout_marginStart="@dimen/_15sdp"
                         android:layout_toEndOf="@+id/fontsizeIcon"
-                        android:text="Font Size"
+                        android:text="Ukuran Font"
                         android:textColor="#FFFFFF"
                         android:textStyle="bold"
                         tools:ignore="RelativeOverlap" />

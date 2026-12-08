@@ -115,7 +115,7 @@ public class Utils {
         try {
             new AlertDialog.Builder(activity).setTitle("Status:")
                     .setMessage("App server is down, make sure you have the latest version of the client. If the problem persists, contact the developer.")
-                    .setPositiveButton("Ok", null).setCancelable(false).show();
+                    .setPositiveButton("Oke", null).setCancelable(false).show();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -390,13 +390,13 @@ public class Utils {
         client.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(Call call, IOException e) {
-                callback.onError("Failed to load FAQs");
+                callback.onError("Gagal memuat FAQ");
             }
 
             @Override
             public void onResponse(Call call, Response response) throws IOException {
                 if (!response.isSuccessful()) {
-                    callback.onError("Failed to load FAQs. Error code: " + response.code());
+                    callback.onError("Gagal memuat FAQ. Kode error: " + response.code());
                     return;
                 }
 
@@ -420,7 +420,7 @@ public class Utils {
 
                     new Handler(Looper.getMainLooper()).post(() -> callback.onSuccess(faqList));
                 } catch (JSONException e) {
-                    callback.onError("Failed to parse FAQs");
+                    callback.onError("Gagal membaca FAQ");
                 }
             }
         });

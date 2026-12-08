@@ -223,7 +223,7 @@ public class SettingsPageFragment extends Fragment {
     }
 
     private void setupRestoreButton() {
-        restore_button.setOnClickListener(v -> showAlertDialog("Are you sure you want to restore default settings?", (dialog, which) -> {
+        restore_button.setOnClickListener(v -> showAlertDialog("Yakin mau kembalikan pengaturan default?", (dialog, which) -> {
             Utils.restoreSettings(requireContext());
             setWidgetsForSettings();
             dialog.dismiss();
@@ -236,7 +236,7 @@ public class SettingsPageFragment extends Fragment {
             return;
         }
 
-        showAlertDialog("Are you sure you want to change the game files to " + type + "?", (dialog, which) -> {
+        showAlertDialog("Yakin mau ganti file game ke " + type + "?", (dialog, which) -> {
                     savePreference("files_type", type);
                     Intent intent = new Intent(getContext(), SplashActivity.class);
                     startActivity(intent);
@@ -349,7 +349,7 @@ public class SettingsPageFragment extends Fragment {
         new AlertDialog.Builder(requireActivity())
                 .setTitle("Warning:")
                 .setMessage(message)
-                .setPositiveButton("OK", positiveListener)
+                .setPositiveButton("Oke", positiveListener)
                 .setNegativeButton("Cancel", negativeListener)
                 .show();
     }
@@ -358,7 +358,7 @@ public class SettingsPageFragment extends Fragment {
         AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
         builder.setTitle(title);
         builder.setMessage(message);
-        builder.setPositiveButton("OK", (dialog, which) -> dialog.dismiss());
+        builder.setPositiveButton("Oke", (dialog, which) -> dialog.dismiss());
         builder.show();
     }
 }

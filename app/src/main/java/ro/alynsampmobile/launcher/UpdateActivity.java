@@ -168,8 +168,8 @@ public class UpdateActivity extends AppCompatActivity {
                     try {
                         new AlertDialog.Builder(UpdateActivity.this)
                                 .setTitle("Update:")
-                                .setMessage("Failed to download the update!")
-                                .setPositiveButton("Ok", (dialog, which) -> {
+                                .setMessage("Gagal mengunduh update!")
+                                .setPositiveButton("Oke", (dialog, which) -> {
                                     startActivity(new Intent(UpdateActivity.this, SplashActivity.class));
                                     finish();
                                 }).setCancelable(false).show();
@@ -234,7 +234,7 @@ public class UpdateActivity extends AppCompatActivity {
 
     public void quitApp() {
         if ((System.currentTimeMillis() - quit_time) > 2000) {
-            Toast.makeText(this, "Press again to quit.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Tekan lagi untuk keluar.", Toast.LENGTH_LONG).show();
             quit_time = System.currentTimeMillis();
         } else {
             finish();

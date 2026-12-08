@@ -131,16 +131,16 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
         if (!Utils.isOnline(this)) {
             // dialog
             new AlertDialog.Builder(this)
-                    .setTitle("No internet connection!")
-                    .setMessage("Please connect to the internet and try again.")
-                    .setPositiveButton("Retry", (dialog, which) -> {
+                    .setTitle("Tidak ada koneksi internet!")
+                    .setMessage("Hubungkan ke internet lalu coba lagi.")
+                    .setPositiveButton("Coba Lagi", (dialog, which) -> {
                         dialog.dismiss();
                         startApp();
-                    }).setNegativeButton("Offline Mode", (dialog, which) -> {
+                    }).setNegativeButton("Mode Offline", (dialog, which) -> {
                         AlertDialog alertDialog = new AlertDialog.Builder(this)
                                 .setTitle(R.string.offline_mode)
-                                .setMessage("Are you sure you want to start the game in offline mode?")
-                                .setPositiveButton("Yes", (dialog2, which2) -> {
+                                .setMessage("Yakin mau main GTA: SA offline?")
+                                .setPositiveButton("Ya", (dialog2, which2) -> {
                                     getSharedPreferences("samp_settings", Context.MODE_PRIVATE).edit().putBoolean("offline_mode", true).apply();
                                     // start game
                                     try {
@@ -151,7 +151,7 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
                                         e.printStackTrace();
                                     }
                                 })
-                                .setNegativeButton("No", null)
+                                .setNegativeButton("Tidak", null)
                                 .create();
                         alertDialog.show();
                     }).setCancelable(false).show();
@@ -309,7 +309,7 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
 
     public void quitApp() {
         if ((System.currentTimeMillis() - quit_time) > 2000) {
-            Toast.makeText(this, "Press again to quit.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Tekan lagi untuk keluar.", Toast.LENGTH_LONG).show();
             quit_time = System.currentTimeMillis();
         } else {
             finish();

@@ -98,7 +98,7 @@ public class FilesPageFragment extends Fragment {
 
         installBtn.setOnClickListener(v -> {
             if (!Utils.isOnline(requireActivity())) {
-                Toast.makeText(requireContext(), "No internet connection!", Toast.LENGTH_LONG).show();
+                Toast.makeText(requireContext(), "Tidak ada koneksi internet!", Toast.LENGTH_LONG).show();
                 return;
             }
             installBtn.setEnabled(false);

@@ -82,7 +82,7 @@ public class ServerAdapter extends RecyclerView.Adapter<ServerAdapter.ViewHolder
         }
 
         viewHolder.server_name.setText(serverModel.get(position).server_name);
-        viewHolder.server_address.setText("Address: " + serverModel.get(position).server_host + ":" + serverModel.get(position).server_port);
+        viewHolder.server_address.setText("Alamat: " + serverModel.get(position).server_host + ":" + serverModel.get(position).server_port);
 
         if (serverModel.get(position).server_password.equals("0")) {
             viewHolder.server_password.setImageDrawable(activity.getResources().getDrawable(R.drawable.ic_unlocked));
@@ -123,7 +123,7 @@ public class ServerAdapter extends RecyclerView.Adapter<ServerAdapter.ViewHolder
             password_input_text.setText(savedPass);
 
             server_name.setText(serverModel.get(position).server_name);
-            server_address.setText("Address: " + serverModel.get(position).server_host + ":" + serverModel.get(position).server_port);
+            server_address.setText("Alamat: " + serverModel.get(position).server_host + ":" + serverModel.get(position).server_port);
             server_players.setText("Players: " + serverModel.get(position).server_players + " / " + serverModel.get(position).server_maxplayers);
             server_gamemode.setText("Gamemode: " + serverModel.get(position).server_gamemode);
             server_language.setText("Language: " + serverModel.get(position).server_language);
@@ -149,7 +149,7 @@ public class ServerAdapter extends RecyclerView.Adapter<ServerAdapter.ViewHolder
             delete_button.setOnClickListener(view2 -> {
                 try {
                     Utils.deleteServerFromFavorites(activity, serverModel.get(position).server_host + ":" + serverModel.get(position).server_port);
-                    Toast.makeText(activity, "Successfully removed server from favorites.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(activity, "Server berhasil dihapus dari favorit.", Toast.LENGTH_LONG).show();
                     dialog.dismiss();
                     serverModel.remove(position);
                     notifyItemRemoved(position);
@@ -160,7 +160,7 @@ public class ServerAdapter extends RecyclerView.Adapter<ServerAdapter.ViewHolder
 
             connect_button.setOnClickListener(view3 -> {
                 if (!Utils.isOnline(activity)) {
-                    Toast.makeText(activity, "No internet connection!", Toast.LENGTH_LONG).show();
+                    Toast.makeText(activity, "Tidak ada koneksi internet!", Toast.LENGTH_LONG).show();
                     dialog.dismiss();
                     return;
                 }
@@ -172,17 +172,17 @@ public class ServerAdapter extends RecyclerView.Adapter<ServerAdapter.ViewHolder
                 }
 
                 if (nickname_input_text.getText().toString().isEmpty()) {
-                    Toast.makeText(activity, "Please set nickname.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(activity, "Atur nickname dulu.", Toast.LENGTH_LONG).show();
                     return;
                 }
 
                 if (nickname_input_text.getText().toString().length() > 24) {
-                    Toast.makeText(activity, "Nickname can't be longer than 24 characters.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(activity, "Nickname maksimal 24 karakter.", Toast.LENGTH_LONG).show();
                     return;
                 }
 
                 if (Utils.isServerBanned(serverModel.get(position).server_host, serverModel.get(position).server_port)) {
-                    Toast.makeText(activity, "This server is banned on this launcher.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(activity, "Server ini diblokir di launcher ini.", Toast.LENGTH_LONG).show();
                     dialog.dismiss();
                     return;
                 }

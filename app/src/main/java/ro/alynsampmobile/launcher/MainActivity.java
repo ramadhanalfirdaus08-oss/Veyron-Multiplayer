@@ -67,7 +67,7 @@ public class MainActivity extends AppCompatActivity {
         if (Utils.isTester(this)) {
             new AlertDialog.Builder(this).setTitle("Tester")
                     .setMessage("You are a tester! You have access to the latest features and updates.")
-                    .setPositiveButton("Ok", null).setCancelable(false).show();
+                    .setPositiveButton("Oke", null).setCancelable(false).show();
         }
 
         // set home fragment by default
@@ -305,7 +305,7 @@ public class MainActivity extends AppCompatActivity {
 
     public void quitApp() {
         if ((System.currentTimeMillis() - quit_time) > 2000) {
-            Toast.makeText(this, "Press again to quit.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Tekan lagi untuk keluar.", Toast.LENGTH_LONG).show();
             quit_time = System.currentTimeMillis();
         } else {
             finish();
