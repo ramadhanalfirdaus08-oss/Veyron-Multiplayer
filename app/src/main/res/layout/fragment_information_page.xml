@@ -4,14 +4,15 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#05060A">
+    android:background="#070A12">
 
+    <!-- Subtle brand watermark; Java applies a single low-frequency blur on Android 12+. -->
     <ImageView
         android:id="@+id/ambient_logo"
-        android:layout_width="460dp"
-        android:layout_height="460dp"
+        android:layout_width="360dp"
+        android:layout_height="360dp"
         android:layout_gravity="center"
-        android:alpha="0.03"
+        android:alpha="0.035"
         android:contentDescription="@string/app_name"
         android:scaleType="fitCenter"
         android:src="@drawable/veyron_logo" />
@@ -19,37 +20,47 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="24dp">
+            android:paddingStart="20dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="16dp">
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_height="match_parent"
+                android:layout_weight="0.94"
                 android:orientation="vertical"
-                android:paddingEnd="16dp">
+                android:paddingEnd="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/glass_card"
+                    android:background="@drawable/home_glass_surface"
+                    android:elevation="2dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:paddingStart="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp">
 
                     <ImageView
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
                         android:background="@drawable/circle_background"
-                        android:contentDescription="Profile"
-                        android:padding="12dp"
-                        android:src="@drawable/ic_play"
-                        app:tint="#2E7BFF" />
+                        android:contentDescription="VEYRON"
+                        android:padding="8dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/veyron_logo" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -59,104 +70,179 @@
                         android:orientation="vertical">
 
                         <TextView
-                            android:id="@+id/profile_nickname"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/montserrat_bold"
-                            android:text="rafzmd"
-                            android:textColor="#FFFFFF"
-                            android:textSize="16sp" />
+                            android:letterSpacing="0.04"
+                            android:text="VEYRON MULTIPLAYER"
+                            android:textColor="#F4F7FF"
+                            android:textSize="14sp" />
 
                         <TextView
+                            android:id="@+id/profile_nickname"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
+                            android:layout_marginTop="3dp"
                             android:fontFamily="@font/montserrat"
-                            android:text="Online"
-                            android:textColor="#8A8A8A"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="rafzmd"
+                            android:textColor="#AAB5C8"
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:contentDescription="Edit"
-                        android:padding="4dp"
-                        android:src="@drawable/ic_add"
-                        app:tint="#8A8A8A" />
+                    <View
+                        android:layout_width="6dp"
+                        android:layout_height="6dp"
+                        android:background="@drawable/home_status_dot"
+                        android:contentDescription="" />
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:fontFamily="@font/montserrat_bold"
-                    android:text="Pilih server"
-                    android:textColor="#FFFFFF"
-                    android:textSize="18sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:fontFamily="@font/montserrat"
-                    android:text="Telusuri daftar untuk memulai"
-                    android:textColor="#8A8A8A"
-                    android:textSize="13sp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/main_online_btn"
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="20dp"
-                    android:background="@drawable/glass_btn_primary"
-                    android:fontFamily="@font/montserrat_bold"
-                    android:stateListAnimator="@null"
-                    android:text="MAIN ONLINE"
-                    android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp" />
+                    android:layout_height="0dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/home_glass_surface"
+                    android:elevation="3dp"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="18dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="18dp">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/main_offline_btn"
-                    android:layout_width="match_parent"
-                    android:layout_height="44dp"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/glass_btn_secondary"
-                    android:fontFamily="@font/montserrat"
-                    android:stateListAnimator="@null"
-                    android:text="Main offline"
-                    android:textAllCaps="false"
-                    android:textColor="#8A8A8A"
-                    android:textSize="13sp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/montserrat_bold"
+                        android:letterSpacing="0.12"
+                        android:text="MASUK KE DUNIA"
+                        android:textColor="#67A5FF"
+                        android:textSize="10sp" />
 
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="7dp"
+                        android:fontFamily="@font/montserrat_bold"
+                        android:text="Pilih server"
+                        android:textColor="#F4F6FC"
+                        android:textSize="22sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/montserrat"
+                        android:text="Temukan komunitas dan mulai bermain."
+                        android:textColor="#AAB5C8"
+                        android:textSize="12sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="16dp"
+                        android:background="#20DCE8FF" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/main_online_btn"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:background="@drawable/glass_btn_primary"
+                        android:fontFamily="@font/montserrat_bold"
+                        android:stateListAnimator="@null"
+                        android:text="MAIN ONLINE"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        app:cornerRadius="14dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/main_offline_btn"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/glass_btn_secondary"
+                        android:fontFamily="@font/montserrat"
+                        android:stateListAnimator="@null"
+                        android:text="Main offline"
+                        android:textAllCaps="false"
+                        android:textColor="#D4DBE8"
+                        android:textSize="13sp"
+                        app:cornerRadius="12dp" />
+                </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1.2"
+                android:layout_height="match_parent"
+                android:layout_weight="1.06"
                 android:orientation="vertical"
-                android:paddingStart="16dp">
+                android:paddingStart="12dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/montserrat_bold"
-                    android:text="POPULER SEKARANG"
-                    android:textColor="#2E7BFF"
-                    android:textSize="14sp" />
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/popular_servers_list"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp">
+
+                    <View
+                        android:layout_width="3dp"
+                        android:layout_height="16dp"
+                        android:background="@drawable/home_accent_mark" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="9dp"
+                        android:fontFamily="@font/montserrat_bold"
+                        android:letterSpacing="0.08"
+                        android:text="SERVER UNTUK ANDA"
+                        android:textColor="#DDE5F3"
+                        android:textSize="11sp" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/montserrat"
+                        android:text="VEYRON"
+                        android:textColor="#71809A"
+                        android:textSize="10sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
                     android:layout_marginTop="12dp"
-                    tools:listitem="@layout/layout_server_item" />
+                    android:layout_weight="1"
+                    android:background="@drawable/home_glass_surface"
+                    android:elevation="2dp"
+                    android:orientation="vertical"
+                    android:paddingStart="10dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="8dp">
 
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/popular_servers_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:clipToPadding="false"
+                        android:paddingTop="2dp"
+                        android:paddingBottom="2dp"
+                        tools:listitem="@layout/layout_server_item" />
+                </LinearLayout>
             </LinearLayout>
-
         </LinearLayout>
     </ScrollView>
-
 </FrameLayout>
