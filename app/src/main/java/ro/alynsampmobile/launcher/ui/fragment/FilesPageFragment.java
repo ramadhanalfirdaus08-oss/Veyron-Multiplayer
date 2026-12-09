@@ -61,22 +61,20 @@ public class FilesPageFragment extends Fragment {
     }
 
     private void selectTab(TextView selectedTab, TextView unselectedTab) {
-        selectedTab.setTextColor(0xFF2E7BFF);
-        unselectedTab.setTextColor(0xFF8A8A8A);
+        selectedTab.setTextColor(0xFF2583FF);
+        unselectedTab.setTextColor(0xFF8995A8);
     }
 
     private void loadGameFiles() {
+        // No game-data directory/manifest is available in this repository snapshot.
+        // Keep the list empty rather than showing fabricated folders or file counts.
         fileList.clear();
-        fileList.add(new FileItem("data", "120 berkas", "hilang"));
-        fileList.add(new FileItem("models", "85 berkas", "hilang"));
-        fileList.add(new FileItem("texdb", "42 berkas", "hilang"));
-        fileList.add(new FileItem("audio", "12 berkas", "hilang"));
         fileAdapter.notifyDataSetChanged();
     }
 
     private void loadModFiles() {
+        // No modpack data is currently supplied; do not present placeholder entries.
         fileList.clear();
-        fileList.add(new FileItem("modpack", "0 berkas", "kosong"));
         fileAdapter.notifyDataSetChanged();
     }
 
@@ -116,11 +114,11 @@ public class FilesPageFragment extends Fragment {
             holder.statusText.setText(item.status);
 
             if (item.status.equals("hilang")) {
-                holder.statusText.setTextColor(0xFFE10600);
+                holder.statusText.setTextColor(0xFFF04452);
             } else if (item.status.equals("terunduh")) {
-                holder.statusText.setTextColor(0xFF2E7BFF);
+                holder.statusText.setTextColor(0xFF2583FF);
             } else {
-                holder.statusText.setTextColor(0xFF8A8A8A);
+                holder.statusText.setTextColor(0xFF8995A8);
             }
         }
 

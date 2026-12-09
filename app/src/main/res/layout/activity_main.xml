@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="#070A12"
     android:orientation="vertical">
 
@@ -14,14 +15,13 @@
         android:layout_weight="1"
         tools:layout="@layout/fragment_information_page" />
 
-    <!-- Keep the legacy navigation IDs/listeners; arrange them in a portrait bottom bar. -->
     <LinearLayout
         android:id="@+id/sidebarNav"
         android:layout_width="match_parent"
         android:layout_height="62dp"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
-        android:layout_marginBottom="10dp"
+        android:layout_marginBottom="8dp"
         android:background="@drawable/portrait_nav_surface"
         android:gravity="center"
         android:orientation="horizontal"
