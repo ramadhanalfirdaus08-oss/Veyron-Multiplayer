@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a12">
+  <title>VEYRON MULTIPLAYER 2.7.0 — Home Preview</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="preview-wrap" aria-label="Preview visual halaman Home Veyron">
+    <div class="device-frame">
+      <div class="home-screen">
+        <div class="ambient-mark" aria-hidden="true"></div>
+        <div class="home-grid">
+          <section class="left-column" aria-label="Identitas dan quick connect">
+            <header class="profile glass">
+              <div class="brand-mark"><img src="https://raw.githubusercontent.com/ramadhanalfirdaus08-oss/Veyron-Multiplayer/redesign/veyron-2.7.0-liquid-glass/app/src/main/res/drawable/veyron_logo.png" alt="Logo Veyron"></div>
+              <div class="profile-copy">
+                <div class="brand-name">VEYRON MULTIPLAYER</div>
+                <div class="nickname">rafzmd</div>
+              </div>
+              <span class="status-dot" aria-label="Indikator status"></span>
+            </header>
+
+            <section class="connect-card glass">
+              <div class="eyebrow">MASUK KE DUNIA</div>
+              <h1>Pilih server</h1>
+              <p>Temukan komunitas dan mulai bermain.</p>
+              <div class="rule"></div>
+              <button class="online" type="button">MAIN ONLINE</button>
+              <button class="offline" type="button">Main offline</button>
+            </section>
+          </section>
+
+          <section class="right-column" aria-label="Server untuk Anda">
+            <header class="section-heading">
+              <span class="red-mark" aria-hidden="true"></span>
+              <span>SERVER UNTUK ANDA</span>
+              <span class="heading-spacer"></span>
+              <span class="section-brand">VEYRON</span>
+            </header>
+            <div class="server-panel glass" aria-label="Pratinjau item server">
+              <!-- Matches tools:listitem="@layout/layout_server_item" in the Android XML. -->
+              <article class="server-row glass-row">
+                <span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 9.7-1.7M5 10h14v11H5zM12 14v3"/></svg></span>
+                <div class="server-copy">
+                  <strong>Loading...</strong>
+                  <span>Alamat: 127.0.0.1:7777</span>
+                  <span>Gamemode: Mobile / PC</span>
+                  <span>Players: 0 / 0</span>
+                </div>
+              </article>
+              <div class="preview-note">Baris di atas mengikuti placeholder tools:listitem XML; daftar runtime Home saat ini belum diisi.</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div class="preview-caption"><span class="caption-dot"></span> VISUAL PREVIEW · LANDSCAPE · VEYRON MULTIPLAYER 2.7.0 <span class="caption-sep">/</span> RafzMD</div>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="preview.js"></script>
+</body>
+</html>
