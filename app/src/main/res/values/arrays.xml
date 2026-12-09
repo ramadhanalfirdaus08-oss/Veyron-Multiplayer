@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer-array name="servers_refresh_colors">
+        <item>#2583FF</item>
+        <item>#F04452</item>
+    </integer-array>
+</resources>
