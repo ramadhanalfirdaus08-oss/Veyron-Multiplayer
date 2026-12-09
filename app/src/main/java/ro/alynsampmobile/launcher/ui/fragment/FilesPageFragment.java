@@ -136,6 +136,7 @@ public class FilesPageFragment extends Fragment {
             new Thread(() -> {
                 try {
                     for (int i = 0; i < files.length(); i++) {
+                        final int currentIndex = i;
                         org.json.JSONObject file = files.getJSONObject(i);
                         String path = file.getString("path");
                         String url = file.getString("url");
@@ -143,7 +144,7 @@ public class FilesPageFragment extends Fragment {
 
                         // Update progress
                         requireActivity().runOnUiThread(() -> {
-                            dialog.setMessage("Downloading: " + path + " (" + (i + 1) + "/" + files.length() + ")");
+                            dialog.setMessage("Downloading: " + path + " (" + (currentIndex + 1) + "/" + files.length() + ")");
                         });
 
                         // TODO: Implement actual download using PRDownloader or OkHttp
