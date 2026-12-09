@@ -2,29 +2,41 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#070A12">
 
     <ImageView
         android:id="@+id/btnBack"
         android:layout_width="40dp"
         android:layout_height="40dp"
-        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginStart="4dp"
+        android:background="@drawable/servers_control_surface"
         android:clickable="true"
-        android:contentDescription="Back"
+        android:contentDescription="Kembali"
         android:focusable="true"
+        android:padding="11dp"
         android:src="@drawable/arrow_back"
+        app:tint="#F4F7FC"
         app:layout_constraintBottom_toBottomOf="@id/search_input_layout"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/search_input_layout" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/search_input_layout"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="@dimen/_16sdp"
-        android:layout_marginEnd="@dimen/_8sdp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="4dp"
         android:hint="Cari server"
+        app:boxBackgroundColor="#D9101827"
+        app:boxCornerRadiusBottomEnd="14dp"
+        app:boxCornerRadiusBottomStart="14dp"
+        app:boxCornerRadiusTopEnd="14dp"
+        app:boxCornerRadiusTopStart="14dp"
+        app:boxStrokeColor="#402583FF"
+        app:hintTextColor="#8995A8"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/btnBack"
         app:layout_constraintTop_toTopOf="parent">
@@ -33,17 +45,24 @@
             android:id="@+id/search_edit_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/montserrat"
             android:imeOptions="actionSearch"
             android:inputType="text"
-            android:singleLine="true" />
-
+            android:singleLine="true"
+            android:textColor="#F4F7FC"
+            android:textColorHint="#8995A8"
+            android:textSize="12sp" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/refresh"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_margin="@dimen/_8sdp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="2dp"
+        android:layout_marginBottom="6dp"
+        app:colorSchemeColors="#2583FF", "#F04452"
         app:layout_constraintBottom_toTopOf="@id/guideline"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -52,7 +71,10 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/servers_list"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingTop="2dp"
+            android:paddingBottom="3dp" />
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
@@ -61,22 +83,24 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.9" />
+        app:layout_constraintGuide_percent="0.88" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/add_server"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_35sdp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:background="@drawable/glass_btn_primary"
+        android:layout_width="0dp"
+        android:layout_height="42dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp"
+        android:background="@drawable/servers_add_button"
         android:fontFamily="@font/montserrat_bold"
         android:stateListAnimator="@null"
         android:text="Tambah Server"
         android:textAllCaps="false"
-        android:textColor="#FFFFFF"
+        android:textColor="#F4F7FC"
+        android:textSize="12sp"
         android:textStyle="bold"
         app:icon="@drawable/ic_add"
+        app:iconTint="#F4F7FC"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/guideline" />

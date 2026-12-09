@@ -86,10 +86,10 @@ public class ServersPageFragment extends Fragment {
     }
 
     private void selectTab(TextView selectedTab, TextView unselectedTab) {
-        selectedTab.setBackground(requireContext().getDrawable(R.drawable.round_back_whiite10_20));
-        selectedTab.setTextColor(0xFF2E7BFF);
+        selectedTab.setBackground(requireContext().getDrawable(R.drawable.servers_tab_active));
+        selectedTab.setTextColor(0xFF2583FF);
 
         unselectedTab.setBackground(null);
-        unselectedTab.setTextColor(0xFF8A8A8A);
+        unselectedTab.setTextColor(0xFF8995A8);
     }
 }
