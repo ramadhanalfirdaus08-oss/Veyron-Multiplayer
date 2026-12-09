@@ -15,74 +15,55 @@
         android:layout_height="wrap_content"
         android:background="@drawable/servers_toolbar_surface"
         android:elevation="2dp"
-        android:orientation="vertical"
-        android:padding="10dp">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="6dp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:background="@drawable/servers_search_surface"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp">
+        <TextView
+            android:id="@+id/tab_saved"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:background="@drawable/servers_tab_active"
+            android:fontFamily="@font/montserrat_bold"
+            android:gravity="center"
+            android:minWidth="106dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="Tersimpan"
+            android:textColor="#2583FF"
+            android:textSize="12sp" />
 
-            <ImageView
-                android:layout_width="19dp"
-                android:layout_height="19dp"
-                android:contentDescription="Cari server"
-                android:src="@drawable/search_24px"
-                app:tint="#8995A8" />
+        <TextView
+            android:id="@+id/tab_official"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:background="@android:color/transparent"
+            android:fontFamily="@font/montserrat"
+            android:gravity="center"
+            android:minWidth="106dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="Global"
+            android:textColor="#8995A8"
+            android:textSize="12sp" />
 
-            <EditText
-                android:id="@+id/search_edit_text"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_marginStart="10dp"
-                android:layout_weight="1"
-                android:background="@null"
-                android:fontFamily="@font/montserrat"
-                android:hint="Nama, mode, bahasa, atau alamat"
-                android:imeOptions="actionSearch"
-                android:inputType="text"
-                android:singleLine="true"
-                android:textColor="#F4F7FC"
-                android:textColorHint="#8995A8"
-                android:textSize="12sp" />
-        </LinearLayout>
+        <View
+            android:layout_width="1dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:background="#2EDCE8FF" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="9dp"
-            android:background="@drawable/servers_tab_track"
-            android:orientation="horizontal"
-            android:padding="3dp">
-
-            <TextView
-                android:id="@+id/tab_saved"
-                android:layout_width="0dp"
-                android:layout_height="34dp"
-                android:layout_weight="1"
-                android:background="@drawable/servers_tab_active"
-                android:fontFamily="@font/montserrat_bold"
-                android:gravity="center"
-                android:text="Tersimpan"
-                android:textColor="#2583FF"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/tab_official"
-                android:layout_width="0dp"
-                android:layout_height="34dp"
-                android:layout_weight="1"
-                android:background="@android:color/transparent"
-                android:fontFamily="@font/montserrat"
-                android:gravity="center"
-                android:text="Resmi"
-                android:textColor="#8995A8"
-                android:textSize="12sp" />
-        </LinearLayout>
+            android:layout_weight="1"
+            android:fontFamily="@font/montserrat_bold"
+            android:letterSpacing="0.08"
+            android:maxLines="1"
+            android:text="SERVER BROWSER"
+            android:textColor="#F4F7FC"
+            android:textSize="11sp" />
     </LinearLayout>
 
     <FrameLayout
@@ -91,5 +72,4 @@
         android:layout_height="0dp"
         android:layout_marginTop="10dp"
         android:layout_weight="1" />
-
 </LinearLayout>

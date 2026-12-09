@@ -1,6 +1,5 @@
 package ro.alynsampmobile.launcher.ui.fragment;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -43,7 +42,7 @@ public class ServersPageFragment extends Fragment {
 
         tabOfficial.setOnClickListener(v -> {
             selectTab(tabOfficial, tabSaved);
-            showFragment(new HostedServersFragment());
+            showFragment(new OpenMpServersFragment());
         });
 
         selectTab(tabSaved, tabOfficial);

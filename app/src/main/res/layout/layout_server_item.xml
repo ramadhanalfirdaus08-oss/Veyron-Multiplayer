@@ -14,7 +14,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:background="@drawable/servers_row_surface"
-        android:minHeight="86dp"
+        android:minHeight="76dp"
         android:paddingStart="12dp"
         android:paddingTop="10dp"
         android:paddingEnd="12dp"
@@ -46,9 +46,23 @@
             android:text="Loading..."
             android:textColor="#F4F7FC"
             android:textSize="13sp"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/server_players"
             app:layout_constraintStart_toEndOf="@id/server_password"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/server_players"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFamily="@font/montserrat_bold"
+            android:maxLines="1"
+            android:text="Players: 0 / 0"
+            android:textColor="#F4F7FC"
+            android:textSize="10sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/server_name"
+            app:layout_constraintTop_toTopOf="@id/server_name" />
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/server_address"
@@ -79,21 +93,5 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@id/server_name"
             app:layout_constraintTop_toBottomOf="@id/server_address" />
-
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/server_players"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:fontFamily="@font/montserrat"
-            android:maxLines="1"
-            android:text="Players: 0 / 0"
-            android:textColor="#8995A8"
-            android:textSize="10sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@id/server_name"
-            app:layout_constraintTop_toBottomOf="@id/server_gamemode" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
