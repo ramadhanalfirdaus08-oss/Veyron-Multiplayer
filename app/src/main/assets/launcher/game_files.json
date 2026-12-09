@@ -1,0 +1,41 @@
+{
+  "game_version": "2.10",
+  "game_files": [
+    {
+      "path": "gta_sa_part1.zip",
+      "url": "https://temp.sh/PNSxT/gta_sa_part1.zip",
+      "size": 390502400,
+      "gpu": "all"
+    },
+    {
+      "path": "gta_sa_part2.zip",
+      "url": "https://temp.sh/sGaMd/gta_sa_part2.zip",
+      "size": 486133760,
+      "gpu": "all"
+    },
+    {
+      "path": "gta_sa_part3.zip",
+      "url": "https://temp.sh/XvRAJ/gta_sa_part3.zip",
+      "size": 474923008,
+      "gpu": "all"
+    },
+    {
+      "path": "gta_sa_part4.zip",
+      "url": "https://temp.sh/VRswd/gta_sa_part4.zip",
+      "size": 279969792,
+      "gpu": "all"
+    },
+    {
+      "path": "gta_sa_part5.zip",
+      "url": "https://temp.sh/PgCVu/gta_sa_part5.zip",
+      "size": 240123904,
+      "gpu": "all"
+    },
+    {
+      "path": "gta_sa_part6.zip",
+      "url": "https://temp.sh/vwfnU/gta_sa_part6.zip",
+      "size": 34459648,
+      "gpu": "all"
+    }
+  ]
+}
