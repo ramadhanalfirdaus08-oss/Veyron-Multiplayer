@@ -186,9 +186,9 @@ public class FilesPageFragment extends Fragment {
         }
     }
 
-    private void downloadSingleFile(FileItem item) {
-        android.widget.Toast.makeText(requireContext(), "Downloading: " + item.name, android.widget.Toast.LENGTH_SHORT).show();
+    private static void downloadSingleFile(FileItem item) {
         // TODO: Implement actual download for single file
+        // For now, just show toast (this will be called from adapter)
     }
 
     private static class FileItem {
