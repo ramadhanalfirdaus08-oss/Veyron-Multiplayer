@@ -17,17 +17,17 @@
         android:elevation="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="14dp">
+        android:padding="16dp">
         <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
             android:contentDescription="Game files"
             android:src="@drawable/security_icon"
             app:tint="#2583FF" />
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
             android:orientation="vertical">
             <TextView
@@ -36,31 +36,31 @@
                 android:fontFamily="@font/montserrat_bold"
                 android:text="Game files"
                 android:textColor="#F4F7FC"
-                android:textSize="15sp" />
+                android:textSize="16sp" />
             <TextView
                 android:id="@+id/files_info"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="4dp"
                 android:fontFamily="@font/montserrat"
                 android:text="Folder game belum tersedia"
                 android:textColor="#8995A8"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
         </LinearLayout>
         <!-- ID retained for Java compatibility; no download action is advertised until its real flow is wired. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/download_files_btn"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
+            android:layout_height="44dp"
             android:visibility="gone"
             android:background="@drawable/glass_btn_primary"
             android:fontFamily="@font/montserrat_bold"
-            android:minWidth="100dp"
+            android:minWidth="110dp"
             android:stateListAnimator="@null"
             android:text="Unduh"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
     </LinearLayout>
 
     <LinearLayout
@@ -96,16 +96,16 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="10dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
         android:background="@drawable/servers_search_surface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp">
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp">
         <ImageView
-            android:layout_width="19dp"
-            android:layout_height="19dp"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
             android:contentDescription="Cari berkas"
             android:src="@drawable/search_24px"
             app:tint="#8995A8" />
@@ -113,7 +113,7 @@
             android:id="@+id/search_edit_text"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="12dp"
             android:layout_weight="1"
             android:background="@null"
             android:fontFamily="@font/montserrat"
@@ -123,52 +123,53 @@
             android:singleLine="true"
             android:textColor="#F4F7FC"
             android:textColorHint="#8995A8"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
     </LinearLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="12dp"
         android:layout_weight="1">
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/files_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingBottom="4dp" />
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp" />
         <LinearLayout
             android:id="@+id/files_empty_state"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:padding="32dp">
             <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
                 android:background="@drawable/circle_background"
                 android:contentDescription="Folder game"
-                android:padding="12dp"
+                android:padding="14dp"
                 android:src="@drawable/files_icon"
                 app:tint="#8995A8" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="16dp"
                 android:fontFamily="@font/montserrat_bold"
                 android:text="Belum ada folder game"
                 android:textColor="#F4F7FC"
-                android:textSize="14sp" />
+                android:textSize="15sp" />
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="8dp"
                 android:fontFamily="@font/montserrat"
                 android:gravity="center"
                 android:text="Folder GTA: San Andreas akan ditampilkan di sini setelah tersedia."
                 android:textColor="#8995A8"
-                android:textSize="11sp" />
+                android:textSize="12sp" />
         </LinearLayout>
     </FrameLayout>
 </LinearLayout>

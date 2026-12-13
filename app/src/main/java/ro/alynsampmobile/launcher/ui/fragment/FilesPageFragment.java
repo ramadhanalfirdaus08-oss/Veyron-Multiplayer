@@ -1,5 +1,6 @@
 package ro.alynsampmobile.launcher.ui.fragment;
 
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -52,6 +53,18 @@ public class FilesPageFragment extends Fragment {
 
         filesList = view.findViewById(R.id.files_list);
         filesList.setLayoutManager(new LinearLayoutManager(getContext()));
+
+        // Add item decoration for spacing
+        filesList.addItemDecoration(new RecyclerView.ItemDecoration() {
+            @Override
+            public void getItemOffsets(@NonNull Rect outRect, @NonNull View view, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
+                int position = parent.getChildAdapterPosition(view);
+                outRect.left = 0;
+                outRect.right = 0;
+                outRect.top = 0;
+                outRect.bottom = 8; // 8dp spacing between items
+            }
+        });
 
         fileList = new ArrayList<>();
         fileAdapter = new FileItemAdapter(fileList);

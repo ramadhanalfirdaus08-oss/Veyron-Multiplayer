@@ -54,10 +54,10 @@ public class Utils {
     public static final boolean OFFLINE_FIRST = true;
 
     public static String copyright = "Copyright © VEYRON MULTIPLAYER";
-    public static String web = "https://veyron-samp.com/";
-    public static String github = "https://veyron-samp.com/";
+    public static String web = "https://veyron-multiplayer.vercel.app/";
+    public static String github = "https://veyron-multiplayer.vercel.app/";
     public static String update = web + "update.json";
-    public static String discord = "https://veyron-samp.com/";
+    public static String discord = "https://veyron-multiplayer.vercel.app/";
     public static String changelog = web + "changelog.json";
     public static String hostedServersFileStr = web + "servers.json";
     public static String bannedServersFileStr = web + "banned.json";

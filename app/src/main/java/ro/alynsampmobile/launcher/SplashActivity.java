@@ -16,6 +16,10 @@ import android.os.RemoteException;
 import android.os.StrictMode;
 import android.util.Log;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -87,11 +91,44 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
 
         Toast.makeText(this, "VEYRON MULTIPLAYER v" + BuildConfig.VERSION_NAME, Toast.LENGTH_SHORT).show();
 
+        // Start animated intro
+        startAnimatedIntro();
+
         if (EasyPermissions.hasPermissions(this, permissions)) {
             startApp();
         } else {
             EasyPermissions.requestPermissions(this, "Allow app permisions", PERMISSION_REQUEST_CODE, permissions);
         }
+    }
+
+    private void startAnimatedIntro() {
+        // Logo scale animation
+        ImageView iconView = findViewById(R.id.icon);
+        Animation logoAnimation = AnimationUtils.loadAnimation(this, R.anim.splash_logo_scale);
+        iconView.setVisibility(View.VISIBLE);
+        iconView.startAnimation(logoAnimation);
+
+        // Text fade animations
+        TextView titleText = findViewById(R.id.title_text);
+        TextView secondTitleText = findViewById(R.id.second_title_text);
+        Animation textAnimation = AnimationUtils.loadAnimation(this, R.anim.splash_text_fade);
+        
+        titleText.setVisibility(View.VISIBLE);
+        titleText.startAnimation(textAnimation);
+        
+        secondTitleText.setVisibility(View.VISIBLE);
+        secondTitleText.startAnimation(textAnimation);
+
+        // Light trail animations
+        View lightTrail1 = findViewById(R.id.light_trail_1);
+        View lightTrail2 = findViewById(R.id.light_trail_2);
+        Animation lightAnimation = AnimationUtils.loadAnimation(this, R.anim.light_trail_animation);
+        
+        lightTrail1.setVisibility(View.VISIBLE);
+        lightTrail1.startAnimation(lightAnimation);
+        
+        lightTrail2.setVisibility(View.VISIBLE);
+        lightTrail2.startAnimation(lightAnimation);
     }
 
     @Override
