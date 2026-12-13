@@ -20,6 +20,7 @@ import java.util.List;
 
 import ro.alynsampmobile.launcher.R;
 import ro.alynsampmobile.launcher.utils.Utils;
+import org.json.JSONObject;
 
 @Obfuscate
 public class FilesPageFragment extends Fragment {
@@ -93,18 +94,19 @@ public class FilesPageFragment extends Fragment {
                     org.json.JSONObject file = files.getJSONObject(i);
                     String path = file.getString("path");
                     long size = file.getLong("size");
+                    String url = file.getString("url");
                     String sizeStr = formatFileSize(size);
-                    fileList.add(new FileItem(path, sizeStr, "hilang"));
+                    fileList.add(new FileItem(path, sizeStr, "Unduh", url));
                 }
             } catch (Exception e) {
                 e.printStackTrace();
             }
         } else {
             // Fallback to hardcoded
-            fileList.add(new FileItem("data", "120 berkas", "hilang"));
-            fileList.add(new FileItem("models", "85 berkas", "hilang"));
-            fileList.add(new FileItem("texdb", "42 berkas", "hilang"));
-            fileList.add(new FileItem("audio", "12 berkas", "hilang"));
+            fileList.add(new FileItem("data", "120 berkas", "Unduh", ""));
+            fileList.add(new FileItem("models", "85 berkas", "Unduh", ""));
+            fileList.add(new FileItem("texdb", "42 berkas", "Unduh", ""));
+            fileList.add(new FileItem("audio", "12 berkas", "Unduh", ""));
         }
         fileAdapter.notifyDataSetChanged();
     }
@@ -118,7 +120,7 @@ public class FilesPageFragment extends Fragment {
 
     private void loadModFiles() {
         fileList.clear();
-        fileList.add(new FileItem("modpack", "0 berkas", "kosong"));
+        fileList.add(new FileItem("modpack", "0 berkas", "Kosong", ""));
         fileAdapter.notifyDataSetChanged();
     }
 
@@ -184,15 +186,22 @@ public class FilesPageFragment extends Fragment {
         }
     }
 
+    private void downloadSingleFile(FileItem item) {
+        android.widget.Toast.makeText(requireContext(), "Downloading: " + item.name, android.widget.Toast.LENGTH_SHORT).show();
+        // TODO: Implement actual download for single file
+    }
+
     private static class FileItem {
         String name;
         String count;
         String status;
+        String url;
 
-        FileItem(String name, String count, String status) {
+        FileItem(String name, String count, String status, String url) {
             this.name = name;
             this.count = count;
             this.status = status;
+            this.url = url;
         }
     }
 
@@ -217,15 +226,14 @@ public class FilesPageFragment extends Fragment {
             FileItem item = items.get(position);
             holder.nameText.setText(item.name);
             holder.countText.setText(item.count);
-            holder.statusText.setText(item.status);
+            holder.statusButton.setText(item.status);
 
-            if (item.status.equals("hilang")) {
-                holder.statusText.setTextColor(0xFFE10600);
-            } else if (item.status.equals("terunduh")) {
-                holder.statusText.setTextColor(0xFF2E7BFF);
-            } else {
-                holder.statusText.setTextColor(0xFF8A8A8A);
-            }
+            // Set click listener for download button
+            holder.statusButton.setOnClickListener(v -> {
+                if (item.status.equals("Unduh") && !item.url.isEmpty()) {
+                    downloadSingleFile(item);
+                }
+            });
         }
 
         @Override
@@ -236,13 +244,13 @@ public class FilesPageFragment extends Fragment {
         static class ViewHolder extends RecyclerView.ViewHolder {
             TextView nameText;
             TextView countText;
-            TextView statusText;
+            MaterialButton statusButton;
 
             ViewHolder(View view) {
                 super(view);
                 nameText = view.findViewById(R.id.file_name);
                 countText = view.findViewById(R.id.file_count);
-                statusText = view.findViewById(R.id.file_status);
+                statusButton = view.findViewById(R.id.file_status);
             }
         }
     }

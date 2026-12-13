@@ -43,16 +43,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:fontFamily="@font/montserrat"
-                android:text="Folder game belum tersedia"
+                android:text="Klik tombol Unduh untuk download game data"
                 android:textColor="#8995A8"
                 android:textSize="12sp" />
         </LinearLayout>
-        <!-- ID retained for Java compatibility; no download action is advertised until its real flow is wired. -->
+        <!-- Download button for game files -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/download_files_btn"
             android:layout_width="wrap_content"
             android:layout_height="44dp"
-            android:visibility="gone"
             android:background="@drawable/glass_btn_primary"
             android:fontFamily="@font/montserrat_bold"
             android:minWidth="110dp"
@@ -117,7 +116,7 @@
             android:layout_weight="1"
             android:background="@null"
             android:fontFamily="@font/montserrat"
-            android:hint="Folder game belum dipilih"
+            android:hint="Cari file game..."
             android:imeOptions="actionSearch"
             android:inputType="text"
             android:singleLine="true"
@@ -158,7 +157,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/montserrat_bold"
-                android:text="Belum ada folder game"
+                android:text="Belum ada file game"
                 android:textColor="#F4F7FC"
                 android:textSize="15sp" />
             <TextView
@@ -167,7 +166,7 @@
                 android:layout_marginTop="8dp"
                 android:fontFamily="@font/montserrat"
                 android:gravity="center"
-                android:text="Folder GTA: San Andreas akan ditampilkan di sini setelah tersedia."
+                android:text="File game GTA: San Andreas akan ditampilkan di sini setelah tersedia."
                 android:textColor="#8995A8"
                 android:textSize="12sp" />
         </LinearLayout>
